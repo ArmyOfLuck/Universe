@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Board</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+  html, body { height: 100%; margin: 0; font-family: 'DM Sans', sans-serif; }
+  .board-col { min-width: 280px; max-width: 340px; flex: 1; }
+  .task-card { cursor: grab; transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s; }
+  .task-card:active { cursor: grabbing; }
+  .task-card.dragging { opacity: 0.4; transform: scale(0.95); }
+  .task-card:hover { transform: translateY(-2px); }
+  .drop-zone.drag-over { background: rgba(0,0,0,0.04); border-radius: 12px; }
+  .priority-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .task-input:focus { outline: none; }
+  .fade-in { animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .search-bar:focus { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+  .dark ::-webkit-scrollbar-thumb { background: #4b5563; }
+  .dark .drop-zone.drag-over { background: rgba(255,255,255,0.05); }
+  
+  /* Mobile responsivity */
+  @media (max-width: 768px) {
+    #header { flex-wrap: wrap; gap: 1rem; }
+    #headerLeft { width: 100%; }
+    #headerRight { width: 100%; gap: 0.5rem !important; }
+    #searchInput { flex: 1; min-width: 120px; }
+    #board { gap: 0.75rem; }
+    .board-col { min-width: 260px; max-width: 100%; }
+  }
+  
+  @media (max-width: 480px) {
+    .board-col { min-width: 240px; }
+    #headerLeft { gap: 0.5rem !important; }
+    #boardTitle { font-size: 1rem !important; }
+    .col-name { font-size: 0.875rem !important; }
+    .task-card { padding: 0.5rem !important; }
+  }
+</style>
+  <script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { sans: ['DM Sans', 'sans-serif'], mono: ['Space Mono', 'monospace'] }
+    }
+  }
+}
+</script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full flex flex-col overflow-auto" style="background: var(--bg);"><!-- Header -->
+   <header id="header" class="flex items-center justify-between px-6 py-4 border-b" style="border-color: var(--border); background: var(--surface);">
+    <div id="headerLeft" class="flex items-center gap-3">
+     <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(--accent);"><i data-lucide="layout-grid" style="width:16px;height:16px;color:#fff;"></i>
+     </div>
+     <h1 id="boardTitle" class="text-xl font-bold" style="color: var(--text);"></h1>
+    </div>
+    <div id="headerRight" class="flex items-center gap-3">
+     <div class="relative flex-1 sm:flex-none"><i data-lucide="search" style="width:16px;height:16px;color:var(--muted);" class="absolute left-3 top-1/2 -translate-y-1/2"></i> <input id="searchInput" type="text" placeholder="Search tasks..." class="search-bar w-full sm:w-auto pl-9 pr-4 py-2 rounded-lg text-sm" style="background: var(--bg); color: var(--text); border: 1px solid var(--border);">
+     </div><button id="darkToggle" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors flex-shrink-0" style="background: var(--bg); border: 1px solid var(--border);"> <i data-lucide="moon" id="darkIcon" style="width:16px;height:16px;color:var(--text);"></i> </button>
+    </div>
+   </header><!-- Board -->
+   <main class="flex-1 overflow-x-auto overflow-y-auto p-6">
+    <div id="board" class="flex gap-5 h-full min-h-0"></div>
+   </main>
+  </div>
+  <script>
+(function() {
+  // State
+  const PRIORITIES = [
+    { name: 'None', color: '#9ca3af' },
+    { name: 'Low', color: '#22c55e' },
+    { name: 'Medium', color: '#f59e0b' },
+    { name: 'High', color: '#ef4444' }
+  ];
+
+  const defaultConfig = {
+    board_title: 'My Kanban Board',
+    col_todo: 'To Do',
+    col_progress: 'In Progress',
+    col_done: 'Done',
+    background_color: '#ffffff',
+    surface_color: '#f9fafb',
+    text_color: '#1f2937',
+    accent_color: '#dc2626',
+    secondary_color: '#fee2e2',
+    font_family: 'DM Sans',
+    font_size: 14
+  };
+
+  let isDark = false;
+  let tasks = [];
+  let searchQuery = '';
+  let draggedTaskId = null;
+
+  function loadTasks() {
+    try { tasks = JSON.parse(localStorage.getItem('kanban_tasks') || '[]'); } catch { tasks = []; }
+  }
+  function saveTasks() { localStorage.setItem('kanban_tasks', JSON.stringify(tasks)); }
+
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  function getColumns(config) {
+    return [
+      { id: 'todo', name: config.col_todo || defaultConfig.col_todo, icon: 'circle' },
+      { id: 'progress', name: config.col_progress || defaultConfig.col_progress, icon: 'clock' },
+      { id: 'done', name: config.col_done || defaultConfig.col_done, icon: 'check-circle' }
+    ];
+  }
+
+  function applyThemeVars(config) {
+    const r = document.documentElement.style;
+    if (isDark) {
+      r.setProperty('--bg', '#111827');
+      r.setProperty('--surface', '#1f2937');
+      r.setProperty('--text', '#f3f4f6');
+      r.setProperty('--muted', '#9ca3af');
+      r.setProperty('--border', '#374151');
+      r.setProperty('--card', '#1f2937');
+    } else {
+      r.setProperty('--bg', config.background_color || defaultConfig.background_color);
+      r.setProperty('--surface', config.surface_color || defaultConfig.surface_color);
+      r.setProperty('--text', config.text_color || defaultConfig.text_color);
+      r.setProperty('--muted', '#6b7280');
+      r.setProperty('--border', config.secondary_color || defaultConfig.secondary_color);
+      r.setProperty('--card', config.surface_color || defaultConfig.surface_color);
+    }
+    r.setProperty('--accent', config.accent_color || defaultConfig.accent_color);
+  }
+
+  function renderBoard(config) {
+    const cfg = config || (window.elementSdk && window.elementSdk.config) || defaultConfig;
+    applyThemeVars(cfg);
+
+    const font = cfg.font_family || defaultConfig.font_family;
+    const baseSize = cfg.font_size || defaultConfig.font_size;
+    document.body.style.fontFamily = `${font}, DM Sans, sans-serif`;
+
+    const titleEl = document.getElementById('boardTitle');
+    titleEl.textContent = cfg.board_title || defaultConfig.board_title;
+    titleEl.style.fontSize = `${baseSize * 1.4}px`;
+
+    const board = document.getElementById('board');
+    const columns = getColumns(cfg);
+    const filtered = searchQuery
+      ? tasks.filter(t => t.text.toLowerCase().includes(searchQuery.toLowerCase()))
+      : tasks;
+
+    // Build or update columns
+    columns.forEach(col => {
+      let colEl = board.querySelector(`[data-col="${col.id}"]`);
+      if (!colEl) {
+        colEl = document.createElement('div');
+        colEl.className = 'board-col flex flex-col rounded-2xl p-4';
+        colEl.dataset.col = col.id;
+        colEl.style.background = 'var(--surface)';
+        colEl.style.border = '1px solid var(--border)';
+        colEl.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="${col.icon}" style="width:16px;height:16px;color:var(--accent);"></i>
+              <span class="col-name font-semibold" style="color:var(--text);font-size:${baseSize}px;">${col.name}</span>
+              <span class="col-count text-xs font-mono px-2 py-0.5 rounded-full" style="background:var(--bg);color:var(--muted);">0</span>
+            </div>
+            <button class="add-btn w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:opacity-80" style="background:var(--accent);">
+              <i data-lucide="plus" style="width:14px;height:14px;color:#fff;"></i>
+            </button>
+          </div>
+          <div class="drop-zone flex-1 flex flex-col gap-2 min-h-[60px] overflow-y-auto" data-drop="${col.id}"></div>
+        `;
+        board.appendChild(colEl);
+
+        // Add task button
+        colEl.querySelector('.add-btn').addEventListener('click', () => addTask(col.id));
+
+        // Drop zone events
+        const dz = colEl.querySelector('.drop-zone');
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+        dz.addEventListener('drop', e => {
+          e.preventDefault();
+          dz.classList.remove('drag-over');
+          if (draggedTaskId) {
+            const t = tasks.find(x => x.id === draggedTaskId);
+            if (t) { t.column = col.id; saveTasks(); renderBoard(); }
+            draggedTaskId = null;
+          }
+        });
+      } else {
+        colEl.style.background = 'var(--surface)';
+        colEl.style.border = '1px solid var(--border)';
+        const nameEl = colEl.querySelector('.col-name');
+        nameEl.textContent = col.name;
+        nameEl.style.fontSize = `${baseSize}px`;
+      }
+
+      // Render tasks in column
+      const colTasks = filtered.filter(t => t.column === col.id);
+      const dz = colEl.querySelector('.drop-zone');
+      colEl.querySelector('.col-count').textContent = colTasks.length;
+
+      const existingCards = new Map([...dz.children].map(el => [el.dataset.id, el]));
+      const newIds = new Set(colTasks.map(t => t.id));
+
+      existingCards.forEach((el, id) => { if (!newIds.has(id)) el.remove(); });
+
+      colTasks.forEach((task, i) => {
+        let card = dz.querySelector(`[data-id="${task.id}"]`);
+        if (!card) {
+          card = createTaskCard(task, baseSize);
+          card.classList.add('fade-in');
+          if (i < dz.children.length) dz.insertBefore(card, dz.children[i]);
+          else dz.appendChild(card);
+        } else {
+          updateTaskCard(card, task, baseSize);
+          if ([...dz.children].indexOf(card) !== i) {
+            if (i < dz.children.length) dz.insertBefore(card, dz.children[i]);
+            else dz.appendChild(card);
+          }
+        }
+      });
+    });
+
+    // Remove extra columns
+    [...board.children].forEach(el => {
+      if (!columns.find(c => c.id === el.dataset.col)) el.remove();
+    });
+
+    lucide.createIcons();
+  }
+
+  function createTaskCard(task, baseSize) {
+    const card = document.createElement('div');
+    card.className = 'task-card rounded-xl p-3 border';
+    card.dataset.id = task.id;
+    card.draggable = true;
+    card.style.background = 'var(--card)';
+    card.style.borderColor = 'var(--border)';
+    card.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)';
+
+    card.addEventListener('dragstart', () => { draggedTaskId = task.id; card.classList.add('dragging'); });
+    card.addEventListener('dragend', () => { card.classList.remove('dragging'); draggedTaskId = null; });
+
+    buildCardInner(card, task, baseSize);
+    return card;
+  }
+
+  function updateTaskCard(card, task, baseSize) {
+    card.style.background = 'var(--card)';
+    card.style.borderColor = 'var(--border)';
+    buildCardInner(card, task, baseSize);
+  }
+
+  function buildCardInner(card, task, baseSize) {
+    const pri = PRIORITIES[task.priority || 0];
+    const dueStr = task.due ? new Date(task.due).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+    const isOverdue = task.due && new Date(task.due) < new Date() && task.column !== 'done';
+
+    card.innerHTML = `
+      <div class="flex items-start gap-2">
+        <button class="check-btn mt-0.5 w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors"
+          style="border-color:${task.column === 'done' ? 'var(--accent)' : 'var(--border)'};background:${task.column === 'done' ? 'var(--accent)' : 'transparent'};">
+          ${task.column === 'done' ? '<i data-lucide="check" style="width:12px;height:12px;color:#fff;"></i>' : ''}
+        </button>
+        <span class="task-text flex-1 cursor-text" style="color:var(--text);font-size:${baseSize}px;${task.column === 'done' ? 'text-decoration:line-through;opacity:0.5;' : ''}">${escHtml(task.text)}</span>
+        <button class="del-btn opacity-0 hover:opacity-100 transition-opacity w-5 h-5 flex items-center justify-center rounded" style="color:var(--muted);">
+          <i data-lucide="x" style="width:14px;height:14px;"></i>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 mt-2 pl-7">
+        <button class="pri-btn flex items-center gap-1 text-xs px-2 py-0.5 rounded-full transition-colors" style="background:${pri.color}20;color:${pri.color};">
+          <span class="priority-dot" style="background:${pri.color};"></span>${pri.name}
+        </button>
+        ${dueStr ? `<span class="text-xs font-mono" style="color:${isOverdue ? '#ef4444' : 'var(--muted)'}">${dueStr}</span>` : ''}
+        <button class="date-btn" style="color:var(--muted);"><i data-lucide="calendar" style="width:12px;height:12px;"></i></button>
+      </div>
+    `;
+
+    // Check / move to done
+    card.querySelector('.check-btn').addEventListener('click', () => {
+      const t = tasks.find(x => x.id === task.id);
+      if (t) { t.column = t.column === 'done' ? 'todo' : 'done'; saveTasks(); renderBoard(); }
+    });
+
+    // Delete with inline confirm
+    const delBtn = card.querySelector('.del-btn');
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (delBtn.dataset.confirm) {
+        tasks = tasks.filter(x => x.id !== task.id);
+        saveTasks();
+        card.style.transform = 'scale(0.9)'; card.style.opacity = '0';
+        setTimeout(() => renderBoard(), 150);
+      } else {
+        delBtn.dataset.confirm = '1';
+        delBtn.style.opacity = '1';
+        delBtn.style.color = '#ef4444';
+        setTimeout(() => { delete delBtn.dataset.confirm; delBtn.style.color = ''; delBtn.style.opacity = ''; }, 2000);
+      }
+    });
+
+    // Inline edit
+    card.querySelector('.task-text').addEventListener('click', () => {
+      const span = card.querySelector('.task-text');
+      const input = document.createElement('input');
+      input.type = 'text'; input.value = task.text;
+      input.className = 'task-input w-full rounded px-1 py-0.5';
+      input.style.cssText = `background:var(--bg);color:var(--text);border:1px solid var(--accent);font-size:${baseSize}px;`;
+      span.replaceWith(input);
+      input.focus();
+      const save = () => {
+        const v = input.value.trim();
+        if (v) { const t = tasks.find(x => x.id === task.id); if (t) { t.text = v; saveTasks(); } }
+        renderBoard();
+      };
+      input.addEventListener('blur', save);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') save(); if (e.key === 'Escape') renderBoard(); });
+    });
+
+    // Cycle priority
+    card.querySelector('.pri-btn').addEventListener('click', () => {
+      const t = tasks.find(x => x.id === task.id);
+      if (t) { t.priority = ((t.priority || 0) + 1) % PRIORITIES.length; saveTasks(); renderBoard(); }
+    });
+
+    // Due date
+    card.querySelector('.date-btn').addEventListener('click', () => {
+      const inp = document.createElement('input');
+      inp.type = 'date';
+      inp.style.cssText = 'position:absolute;opacity:0;pointer-events:none;';
+      card.appendChild(inp);
+      inp.showPicker?.();
+      inp.addEventListener('change', () => {
+        const t = tasks.find(x => x.id === task.id);
+        if (t) { t.due = inp.value; saveTasks(); renderBoard(); }
+        inp.remove();
+      });
+      inp.addEventListener('blur', () => inp.remove());
+      inp.focus();
+    });
+
+    // Show delete on hover
+    card.addEventListener('mouseenter', () => delBtn.style.opacity = '1');
+    card.addEventListener('mouseleave', () => { if (!delBtn.dataset.confirm) delBtn.style.opacity = '0'; });
+  }
+
+  function addTask(colId) {
+    tasks.unshift({ id: uid(), text: 'New task', column: colId, priority: 0, due: '' });
+    saveTasks();
+    renderBoard();
+    // Auto focus for editing
+    setTimeout(() => {
+      const dz = document.querySelector(`[data-drop="${colId}"]`);
+      const first = dz?.querySelector('.task-text');
+      if (first) first.click();
+    }, 50);
+  }
+
+  function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => { searchQuery = e.target.value; renderBoard(); });
+
+  // Dark mode
+  document.getElementById('darkToggle').addEventListener('click', () => {
+    isDark = !isDark;
+    document.documentElement.classList.toggle('dark', isDark);
+    const icon = document.getElementById('darkIcon');
+    icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    renderBoard();
+    lucide.createIcons();
+  });
+
+  // Element SDK
+  const config = { ...defaultConfig };
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (cfg) => {
+      Object.assign(config, cfg);
+      renderBoard(cfg);
+    },
+    mapToCapabilities: (cfg) => ({
+      recolorables: [
+        { get: () => cfg.background_color || defaultConfig.background_color, set: v => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => cfg.surface_color || defaultConfig.surface_color, set: v => { cfg.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => cfg.text_color || defaultConfig.text_color, set: v => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => cfg.accent_color || defaultConfig.accent_color, set: v => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+        { get: () => cfg.secondary_color || defaultConfig.secondary_color, set: v => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => cfg.font_family || defaultConfig.font_family,
+        set: v => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => cfg.font_size || defaultConfig.font_size,
+        set: v => { cfg.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (cfg) => new Map([
+      ['board_title', cfg.board_title || defaultConfig.board_title],
+      ['col_todo', cfg.col_todo || defaultConfig.col_todo],
+      ['col_progress', cfg.col_progress || defaultConfig.col_progress],
+      ['col_done', cfg.col_done || defaultConfig.col_done]
+    ])
+  });
+
+  loadTasks();
+  renderBoard(config);
+})();
+</script>
+<script src="../js/navbar.js"></script>
+ <script src="../js/neon-cortex.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e9804e6c6507549',t:'MTc3NTcyMjA1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Vocab Trainer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js" onerror="window.elementSdk=null"></script>
+  <script src="/_sdk/data_sdk.js" onerror="window.dataSdk=null"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+ </head>
+ <body class="h-full overflow-auto" style="background:var(--bg);">
+  <div id="app" class="w-full h-full flex flex-col" style="--primary:#A51C30;--surface:var(--surface);--text:var(--text-primary);--action2:var(--text-muted);">
+   <!-- Header -->
+   <header class="w-full border-b" style="background:var(--surface);border-color:var(--border);">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-9 h-9 flex items-center justify-center rounded" style="background:var(--primary);">
+       <span class="mono text-white font-bold text-sm">V</span>
+      </div>
+      <h1 id="app-title" class="font-bold text-lg" style="color:var(--text-primary);">IELTS Vocab Trainer</h1>
+     </div>
+     <nav class="flex gap-1">
+      <button onclick="setView('practice')" id="nav-practice" class="px-3 py-1.5 rounded text-sm font-medium" style="color:var(--text);">Practice</button> <button onclick="setView('progress')" id="nav-progress" class="px-3 py-1.5 rounded text-sm font-medium" style="color:var(--text);">Progress</button>
+     </nav>
+    </div>
+   </header><!-- Main -->
+   <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+    <!-- Sidebar -->
+    <aside class="lg:w-48 flex-shrink-0">
+     <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--action2);">Categories</p>
+     <div id="cat-list" class="flex lg:flex-col gap-1.5 flex-wrap"></div>
+     <div class="mt-4 pt-4 border-t" style="border-color:#e5e2df;">
+      <label class="flex items-center gap-2 text-sm cursor-pointer" style="color:var(--text);"> <input type="checkbox" id="shuffle-toggle" class="accent-[#A31F34]" checked> Shuffle </label>
+     </div>
+    </aside><!-- Content -->
+    <section class="flex-1 flex flex-col items-center" id="view-practice">
+     <p id="subtitle-text" class="text-sm mb-2" style="color:var(--action2);">Master your vocabulary</p>
+     <p id="vocab-count" class="text-xs mb-4" style="color:var(--action2);">Total words: 0</p><!-- Progress bar -->
+     <div class="w-full max-w-md h-1 rounded-full mb-5 overflow-hidden" style="background:#e5e2df;">
+      <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="background:var(--primary);width:0%;"></div>
+     </div><!-- Card -->
+     <div class="card-container w-full max-w-md" style="min-height:340px; height:auto;">
+      <div id="flashcard" class="card-inner w-full h-full relative cursor-pointer" onclick="flipCard()">
+       <div class="card-front absolute inset-0 rounded-2xl p-8 flex flex-col items-center justify-center" style="background:var(--surface);box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+        <span class="text-xs font-semibold uppercase tracking-wider mb-3" id="card-cat" style="color:var(--primary);">category</span>
+        <span class="mono font-bold text-4xl text-center" id="card-word" style="color:var(--text);">word</span>
+        <p id="card-pron" class="text-sm text-[#6b7280] mt-2 mb-4"></p>
+        <span class="text-sm" style="color:var(--action2);">tap to flip</span>
+       </div>
+       <div class="card-back absolute inset-0 rounded-2xl p-8 flex flex-col items-center justify-center" style="background:var(--surface);box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+        <p class="text-lg font-semibold text-center mb-3" id="card-def" style="color:var(--text);"></p>
+        <p class="text-sm leading-relaxed text-center mb-2" id="card-vi" style="color:var(--primary);"></p>
+        <p class="text-sm italic text-center" id="card-ex" style="color:var(--action2);"></p>
+       </div>
+      </div>
+     </div><!-- Controls -->
+     <div class="flex gap-3 mt-6 fade-up">
+      <button onclick="flipCard()" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold text-white" style="background:var(--primary);"> <span class="flex items-center gap-1.5"><i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Flip</span> </button> <button onclick="markWord(true)" class="btn-primary px-4 py-2.5 rounded-lg text-sm font-medium border-2" style="border-color:#22c55e;color:#22c55e;background:transparent;"> <span class="flex items-center gap-1.5"><i data-lucide="check" style="width:16px;height:16px;"></i> Known</span> </button> <button onclick="markWord(false)" class="btn-primary px-4 py-2.5 rounded-lg text-sm font-medium border-2" style="border-color:var(--primary);color:var(--primary);background:transparent;"> <span class="flex items-center gap-1.5"><i data-lucide="x" style="width:16px;height:16px;"></i> Unknown</span> </button> <button onclick="nextCard()" class="btn-primary px-5 py-2.5 rounded-lg text-sm font-semibold text-white" style="background:var(--text);"> <span class="flex items-center gap-1.5">Next <i data-lucide="arrow-right" style="width:16px;height:16px;"></i></span> </button>
+     </div><!-- Stats row -->
+     <div class="flex gap-6 mt-6 text-center">
+      <div>
+       <p class="mono text-2xl font-bold" id="stat-known" style="color:#22c55e;">0</p>
+       <p class="text-xs" style="color:var(--action2);">Known</p>
+      </div>
+      <div>
+       <p class="mono text-2xl font-bold" id="stat-unknown" style="color:var(--primary);">0</p>
+       <p class="text-xs" style="color:var(--action2);">Unknown</p>
+      </div>
+      <div>
+       <p class="mono text-2xl font-bold" id="stat-remaining" style="color:var(--text);">0</p>
+       <p class="text-xs" style="color:var(--action2);">Remaining</p>
+      </div>
+     </div>
+    </section><!-- Progress View -->
+    <section class="flex-1 hidden flex-col items-center" id="view-progress">
+     <h2 class="text-xl font-bold mb-4" style="color:var(--text);">Your Progress</h2>
+     <div id="progress-list" class="w-full max-w-md space-y-2"></div>
+     <p id="progress-empty" class="text-sm" style="color:var(--action2);">Start practicing to see your progress here.</p>
+    </section>
+   </main>
+  </div>
+  <script src="../js/modules/database.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/modules/auth-ui.js"></script>
+  <script src="../js/modules/vocab-importer.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/vocab-sources.js"></script>
+  <script src="../js/pages/vocabulary.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/neon-cortex.js"></script>
+ </body>
+</html>

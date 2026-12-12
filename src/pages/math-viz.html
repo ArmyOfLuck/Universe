@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Visualizer — Neon Cortex</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../scripts/node/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/neon-math-viz.css">
+  <style>
+    body { overflow: hidden; }
+  </style>
+</head>
+<body class="h-full overflow-hidden" style="background:var(--bg);">
+  <script>
+    // WebGL capability check
+    (function() {
+      try {
+        var c = document.createElement('canvas');
+        var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+        if (!gl) document.documentElement.classList.add('no-webgl');
+      } catch(e) {
+        document.documentElement.classList.add('no-webgl');
+      }
+    })();
+  </script>
+
+  <!-- Mobile Fallback -->
+  <div class="viz-mobile-fallback">
+    <h3>[MATH::VIZ]</h3>
+    <p>Math Visualizer requires WebGL.<br>Open this page on a laptop or desktop computer.</p>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="viz-layout">
+    <!-- Three.js Container -->
+    <div id="viz-container"></div>
+
+    <!-- Control Panel -->
+    <div class="viz-control-panel" role="region" aria-label="Math visualizer controls">
+      <!-- Header -->
+      <div class="viz-panel-header">
+        <span class="viz-status-dot"></span>
+        <h3>[MATH::CORE]</h3>
+      </div>
+
+      <!-- Function Preset -->
+      <div class="viz-section">
+        <div class="viz-section-title">Function</div>
+        <div class="viz-preset-select">
+          <select id="viz-preset" class="viz-select" aria-label="Select function preset">
+            <option value="wave">Wave: sin(x) · cos(y)</option>
+            <option value="saddle">Saddle: x² − y²</option>
+            <option value="gaussian">Gaussian: exp(-(x²+y²)/8)</option>
+            <option value="ripple">Ripple: sin(r)/r</option>
+            <option value="custom">Custom: f(x,y) = ___</option>
+          </select>
+        </div>
+        <input id="viz-custom" class="viz-custom-input" type="text"
+               placeholder="e.g. Math.sin(x) * Math.cos(y)"
+               spellcheck="false" style="display:none;">
+      </div>
+
+      <!-- Coefficients -->
+      <div class="viz-section">
+        <div class="viz-section-title">Coefficients</div>
+        <div class="viz-slider-group">
+          <div class="viz-slider-label">
+            <span>Amplitude (a)</span>
+            <span class="viz-slider-value" id="viz-val-a">1.00</span>
+          </div>
+          <input type="range" class="viz-slider" id="viz-slider-a" min="0.1" max="3.0" step="0.05" value="1.0">
+        </div>
+        <div class="viz-slider-group">
+          <div class="viz-slider-label">
+            <span>Frequency X (b)</span>
+            <span class="viz-slider-value" id="viz-val-b">1.00</span>
+          </div>
+          <input type="range" class="viz-slider cyan-slider" id="viz-slider-b" min="0.5" max="4.0" step="0.05" value="1.0">
+        </div>
+        <div class="viz-slider-group">
+          <div class="viz-slider-label">
+            <span>Frequency Y (c)</span>
+            <span class="viz-slider-value" id="viz-val-c">1.00</span>
+          </div>
+          <input type="range" class="viz-slider" id="viz-slider-c" min="0.5" max="4.0" step="0.05" value="1.0">
+        </div>
+        <div class="viz-slider-group">
+          <div class="viz-slider-label">
+            <span>Phase (d)</span>
+            <span class="viz-slider-value" id="viz-val-d">0.00</span>
+          </div>
+          <input type="range" class="viz-slider cyan-slider" id="viz-slider-d" min="0" max="6.28" step="0.05" value="0">
+        </div>
+      </div>
+
+      <!-- Visualization Controls -->
+      <div class="viz-section">
+        <div class="viz-section-title">Display</div>
+        <div class="viz-toggle-group">
+          <button class="viz-toggle-btn" data-toggle="wireframe">Wireframe</button>
+          <button class="viz-toggle-btn active" data-toggle="colorMode">Gradient</button>
+          <button class="viz-toggle-btn" data-toggle="pointCloud">Points</button>
+          <button class="viz-toggle-btn" data-toggle="animate">Animate</button>
+        </div>
+        <div style="margin-top: 10px;">
+          <div class="viz-section-title" style="margin-bottom:6px;">Resolution</div>
+          <div class="viz-res-group">
+            <button class="viz-res-btn" data-res="low">Low</button>
+            <button class="viz-res-btn active" data-res="medium">Med</button>
+            <button class="viz-res-btn" data-res="high">High</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vector Field Controls -->
+      <div class="viz-section">
+        <div class="viz-section-title">Vector Field</div>
+        <div class="viz-toggle-group" style="margin-bottom:8px;">
+          <button class="viz-toggle-btn" data-toggle="vectorField">Show Field</button>
+        </div>
+        <div class="viz-slider-group" id="viz-vector-controls" style="display:none;">
+          <div class="viz-slider-label">
+            <span>Arrow Density</span>
+            <span class="viz-slider-value" id="viz-val-density">10</span>
+          </div>
+          <input type="range" class="viz-slider" id="viz-slider-density" min="5" max="20" step="1" value="10">
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="viz-status" id="viz-status">
+        <div class="viz-status-line">
+          <span class="viz-status-label">[STATUS]</span>
+          <span class="viz-status-value">Core online</span>
+        </div>
+        <div class="viz-status-line" style="margin-top:2px;">
+          <span class="viz-status-label">[FUNC]</span>
+          <span class="viz-status-value" id="viz-status-func">sin(x) · cos(y)</span>
+        </div>
+        <div class="viz-status-line" style="margin-top:2px;">
+          <span class="viz-status-label">[VERTS]</span>
+          <span class="viz-status-value" id="viz-status-verts">—</span>
+        </div>
+      </div>
+
+      <div class="viz-error" id="viz-error"></div>
+    </div>
+  </div>
+
+  <!-- Three.js r128 + OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Math Visualizer Core -->
+  <script src="../js/math-visualizer.js"></script>
+
+  <!-- Initialization -->
+  <script>
+  (function() {
+    if (document.documentElement.classList.contains('no-webgl')) return;
+
+    var viz = new NeonCortexMathVisualizer('viz-container');
+
+    var presetEl = document.getElementById('viz-preset');
+    var customEl = document.getElementById('viz-custom');
+    var errorEl = document.getElementById('viz-error');
+    var statusFunc = document.getElementById('viz-status-func');
+    var statusVerts = document.getElementById('viz-status-verts');
+
+    var sliders = {
+      a: document.getElementById('viz-slider-a'),
+      b: document.getElementById('viz-slider-b'),
+      c: document.getElementById('viz-slider-c'),
+      d: document.getElementById('viz-slider-d')
+    };
+    var displays = {
+      a: document.getElementById('viz-val-a'),
+      b: document.getElementById('viz-val-b'),
+      c: document.getElementById('viz-val-c'),
+      d: document.getElementById('viz-val-d')
+    };
+
+    var presets = {
+      wave:     'Wave: sin(x) · cos(y)',
+      saddle:   'Saddle: x² − y²',
+      gaussian: 'Gaussian: exp(-(x²+y²)/8)',
+      ripple:   'Ripple: sin(r)/r',
+      custom:   'Custom expression'
+    };
+
+    function showError(msg) {
+      if (!msg) { errorEl.classList.remove('visible'); errorEl.textContent = ''; return; }
+      errorEl.textContent = '[ERROR] ' + msg;
+      errorEl.classList.add('visible');
+    }
+
+    function updateSliders() {
+      var a = parseFloat(sliders.a.value);
+      var b = parseFloat(sliders.b.value);
+      var c = parseFloat(sliders.c.value);
+      var d = parseFloat(sliders.d.value);
+      displays.a.textContent = a.toFixed(2);
+      displays.b.textContent = b.toFixed(2);
+      displays.c.textContent = c.toFixed(2);
+      displays.d.textContent = d.toFixed(2);
+      viz.updateCoefficients(a, b, c, d);
+    }
+
+    function updatePreset() {
+      var val = presetEl.value;
+      viz.setPreset(val);
+      customEl.style.display = val === 'custom' ? 'block' : 'none';
+      statusFunc.textContent = presets[val] || val;
+      showError(null);
+      setTimeout(updateVertexCount, 100);
+    }
+
+    function updateVertexCount() {
+      if (viz.mesh) {
+        var pos = viz.mesh.geometry.getAttribute('position');
+        statusVerts.textContent = (pos.count).toLocaleString() + ' verts';
+      } else {
+        statusVerts.textContent = '—';
+      }
+    }
+
+    viz.onPresetChange = function(name) {
+      presetEl.value = name;
+      customEl.style.display = name === 'custom' ? 'block' : 'none';
+      statusFunc.textContent = presets[name] || name;
+      setTimeout(updateVertexCount, 100);
+    };
+
+    viz.onSurfaceUpdate = function() {
+      setTimeout(updateVertexCount, 50);
+    };
+
+    viz.onError = function(msg) {
+      showError(msg);
+    };
+
+    // ── DOM Events ──
+
+    presetEl.addEventListener('change', updatePreset);
+
+    customEl.addEventListener('input', function() {
+      viz.setCustomExpr(this.value);
+      showError(null);
+    });
+
+    Object.keys(sliders).forEach(function(key) {
+      sliders[key].addEventListener('input', function() {
+        updateSliders();
+        showError(null);
+      });
+    });
+
+    // Toggle buttons
+    document.querySelectorAll('[data-toggle]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var toggle = this.dataset.toggle;
+        var isActive = this.classList.contains('active') ||
+                       this.classList.contains('active-cyan') ||
+                       this.classList.contains('active-magenta');
+
+        switch (toggle) {
+          case 'wireframe':
+            this.classList.toggle('active-magenta');
+            viz.setWireframe(this.classList.contains('active-magenta'));
+            break;
+          case 'colorMode':
+            this.classList.toggle('active');
+            var grad = this.classList.contains('active');
+            viz.setColorMode(grad ? 'gradient' : 'solid');
+            break;
+          case 'pointCloud':
+            this.classList.toggle('active-red');
+            viz.setPointCloud(this.classList.contains('active-red'));
+            break;
+          case 'animate':
+            this.classList.toggle('active-cyan');
+            viz.setAnimate(this.classList.contains('active-cyan'));
+            break;
+          case 'vectorField':
+            this.classList.toggle('active-cyan');
+            var show = this.classList.contains('active-cyan');
+            document.getElementById('viz-vector-controls').style.display = show ? 'block' : 'none';
+            if (show) {
+              viz.createVectorField(
+                'Math.cos(y) * Math.sin(z), Math.sin(x) * Math.cos(z), Math.cos(x) * Math.sin(y)',
+                [-2, 2],
+                parseInt(document.getElementById('viz-slider-density').value, 10)
+              );
+            } else {
+              viz.clearVectorField();
+            }
+            break;
+        }
+      });
+    });
+
+    // Resolution buttons
+    document.querySelectorAll('[data-res]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-res]').forEach(function(b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        viz.setResolution(this.dataset.res);
+        showError(null);
+        setTimeout(updateVertexCount, 150);
+      });
+    });
+
+    // Vector field density
+    document.getElementById('viz-slider-density').addEventListener('input', function() {
+      document.getElementById('viz-val-density').textContent = this.value;
+      var showFieldBtn = document.querySelector('[data-toggle="vectorField"]');
+      if (showFieldBtn && showFieldBtn.classList.contains('active-cyan')) {
+        viz.clearVectorField();
+        viz.createVectorField(
+          'Math.cos(y) * Math.sin(z), Math.sin(x) * Math.cos(z), Math.cos(x) * Math.sin(y)',
+          [-2, 2],
+          parseInt(this.value, 10)
+        );
+      }
+    });
+
+    // ── Init ──
+    updateSliders();
+    updatePreset();
+    setTimeout(updateVertexCount, 200);
+  })();
+  </script>
+
+  <script src="../js/navbar.js"></script>
+  <script src="../js/neon-cortex.js"></script>
+</body>
+</html>

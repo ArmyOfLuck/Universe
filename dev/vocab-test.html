@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vocab Test</title>
+</head>
+<body>
+    <h1>Vocab Loading Test</h1>
+    <div id="result">Loading...</div>
+    <script src="embed-vocab.js"></script>
+    <script>
+        setTimeout(() => {
+            const result = document.getElementById('result');
+            if (typeof EMBED_VOCAB !== 'undefined') {
+                result.innerHTML = `✅ SUCCESS: Loaded ${EMBED_VOCAB.length} vocabulary entries!<br>First word: ${EMBED_VOCAB[0].word}`;
+            } else {
+                result.innerHTML = '❌ FAILED: EMBED_VOCAB not found';
+            }
+        }, 100);
+    </script>
+</body>
+</html>

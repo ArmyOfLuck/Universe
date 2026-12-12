@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Files</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.4s ease forwards; }
+    .glass {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    input:focus { outline: none; }
+    .shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+  </style>
+ </head>
+ <body class="bg-gradient-to-br from-slate-100 to-slate-200 min-h-screen">
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="flex items-center justify-center min-h-screen px-4">
+  <div class="w-full max-w-sm fade-up">
+    <div class="glass rounded-3xl p-8 shadow-xl">
+      <div class="flex flex-col items-center mb-7">
+        <div class="w-14 h-14 rounded-2xl bg-rose-600 flex items-center justify-center mb-3 shadow-lg shadow-rose-200">
+          <i data-lucide="lock" class="w-7 h-7 text-white"></i>
+        </div>
+        <h1 class="text-xl font-bold text-slate-800">Personal Files</h1>
+        <p class="text-sm text-slate-500 mt-1">Sign in to access your files</p>
+      </div>
+      <form id="login-form" class="space-y-4" autocomplete="off">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 block">Username</label>
+          <div class="relative">
+            <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+            <input id="username" type="text" placeholder="Username"
+              class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white/80 text-sm text-slate-800 focus:ring-2 focus:ring-rose-400/40 focus:border-rose-400 transition">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5 block">Password</label>
+          <div class="relative">
+            <i data-lucide="key-round" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+            <input id="password" type="password" placeholder="Password"
+              class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-200 bg-white/80 text-sm text-slate-800 focus:ring-2 focus:ring-rose-400/40 focus:border-rose-400 transition">
+            <button type="button" id="toggle-pw" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <p id="login-error" class="hidden text-xs text-rose-500 font-medium text-center pt-1">Incorrect username or password.</p>
+        <button type="submit"
+          class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl shadow-md shadow-rose-200 transition text-sm mt-2">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FILES SCREEN -->
+<div id="files-screen" class="hidden pt-6 pb-12 px-4">
+  <div class="max-w-2xl mx-auto">
+    <div class="glass rounded-3xl p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-600 flex items-center justify-center shadow shadow-rose-200">
+            <i data-lucide="folder-lock" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-slate-800 text-lg leading-tight">Personal Files</h2>
+            <p class="text-xs text-slate-500">documents/Personal/</p>
+          </div>
+        </div>
+        <button id="logout-btn" class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-600 transition font-medium px-3 py-1.5 rounded-lg hover:bg-rose-50">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Sign out
+        </button>
+      </div>
+      <div class="relative mb-4">
+        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+        <input id="file-search" type="text" placeholder="Search files..."
+          class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white/80 text-sm text-slate-700 focus:ring-2 focus:ring-rose-400/40 focus:border-rose-400 transition">
+      </div>
+      <div id="file-list" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
+      <div id="file-empty" class="hidden text-center py-12 text-slate-400">
+        <i data-lucide="folder-open" class="w-10 h-10 mx-auto mb-2 opacity-40"></i>
+        <p class="text-sm">No files found.</p>
+      </div>
+      <p id="file-count" class="text-xs text-slate-400 mt-4 text-right"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SESSION_KEY  = 'personal_auth';
+  const CORRECT_USER = 'larvene';
+  const CORRECT_HASH = btoa('imabottom2006@');
+
+  function isLoggedIn() { return sessionStorage.getItem(SESSION_KEY) === CORRECT_HASH; }
+
+  function showFiles() {
+    document.getElementById('login-screen').style.display = 'none';
+    const fs = document.getElementById('files-screen');
+    fs.classList.remove('hidden');
+    fs.classList.add('fade-up');
+    loadFiles();
+    lucide.createIcons();
+  }
+
+  function showLogin() {
+    document.getElementById('files-screen').classList.add('hidden');
+    document.getElementById('login-screen').style.display = 'flex';
+    lucide.createIcons();
+  }
+
+  document.getElementById('login-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const user  = document.getElementById('username').value.trim();
+    const pass  = document.getElementById('password').value;
+    const errEl = document.getElementById('login-error');
+    const form  = document.getElementById('login-form');
+    if (user === CORRECT_USER && btoa(pass) === CORRECT_HASH) {
+      sessionStorage.setItem(SESSION_KEY, CORRECT_HASH);
+      errEl.classList.add('hidden');
+      showFiles();
+    } else {
+      errEl.classList.remove('hidden');
+      form.classList.add('shake');
+      form.addEventListener('animationend', () => form.classList.remove('shake'), { once: true });
+    }
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    showLogin();
+  });
+
+  document.getElementById('toggle-pw').addEventListener('click', () => {
+    const pw   = document.getElementById('password');
+    const icon = document.querySelector('#toggle-pw i');
+    if (pw.type === 'password') { pw.type = 'text'; icon.setAttribute('data-lucide', 'eye-off'); }
+    else                        { pw.type = 'password'; icon.setAttribute('data-lucide', 'eye'); }
+    lucide.createIcons();
+  });
+
+  let allFiles = [];
+
+  function formatBytes(b) {
+    b = Number(b) || 0;
+    if (b < 1024) return b + ' B';
+    const units = ['KB','MB','GB']; let i = -1, v = b;
+    do { v /= 1024; i++; } while (v >= 1024 && i < 2);
+    return v.toFixed(v >= 10 ? 1 : 2) + ' ' + units[i];
+  }
+
+  function fileIcon(type) {
+    if (type === 'pdf')  return { icon: 'file-text', bg: 'bg-red-50',     fg: 'text-red-500' };
+    if (type === 'docx') return { icon: 'file-text', bg: 'bg-blue-50',    fg: 'text-blue-500' };
+    if (type === 'excel' || type === 'xlsx') return { icon: 'file-spreadsheet', bg: 'bg-emerald-50', fg: 'text-emerald-500' };
+    return { icon: 'file', bg: 'bg-slate-50', fg: 'text-slate-500' };
+  }
+
+  function renderFiles(files) {
+    const list  = document.getElementById('file-list');
+    const empty = document.getElementById('file-empty');
+    const count = document.getElementById('file-count');
+    list.innerHTML = '';
+    count.textContent = files.length + ' file' + (files.length !== 1 ? 's' : '');
+    if (!files.length) { empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+    files.forEach(f => {
+      const name = f.name.split('/').pop();
+      const type = f.type || name.split('.').pop().toLowerCase();
+      const ic   = fileIcon(type);
+      const url  = '../../documents/' + f.name.split('/').map(p => encodeURIComponent(p)).join('/');
+      const row  = document.createElement('div');
+      row.className = 'flex items-center gap-3 p-3 rounded-xl bg-white/70 border border-slate-100 hover:border-rose-200 hover:bg-rose-50/40 transition group';
+      row.innerHTML = `
+        <div class="w-9 h-9 rounded-lg ${ic.bg} flex items-center justify-center shrink-0">
+          <i data-lucide="${ic.icon}" class="w-4 h-4 ${ic.fg}"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-slate-800 truncate" title="${name}">${name}</p>
+          <p class="text-xs text-slate-400">${formatBytes(f.sizeBytes)}</p>
+        </div>
+        <a href="${url}" download="${name}"
+           class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 group-hover:bg-rose-600 text-slate-500 group-hover:text-white text-xs font-semibold transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+        </a>`;
+      list.appendChild(row);
+    });
+    lucide.createIcons();
+  }
+
+  async function loadFiles() {
+    try {
+      const res  = await fetch('../../documents/personal-manifest.json?ts=' + Date.now(), { cache: 'no-store' });
+      const data = await res.json();
+      // handle both array and single-object responses (PowerShell quirk)
+      allFiles   = Array.isArray(data) ? data : (data && data.name ? [data] : []);
+      renderFiles(allFiles);
+    } catch { allFiles = []; renderFiles([]); }
+  }
+
+  document.getElementById('file-search').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    renderFiles(q ? allFiles.filter(f => f.name.toLowerCase().includes(q)) : allFiles);
+  });
+
+  if (isLoggedIn()) { showFiles(); } else { lucide.createIcons(); }
+</script>
+<script src="../js/navbar.js"></script>
+<script src="../js/neon-cortex.js"></script>
+</body>
+</html>

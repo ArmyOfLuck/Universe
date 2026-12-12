@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduDock</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: 'Outfit', sans-serif; }
+
+    .sidebar-bg {
+      background: linear-gradient(180deg, #2d1b4e 0%, #1a0a2e 40%, #0d0514 100%);
+    }
+
+    .dock-item {
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dock-item:hover {
+      transform: scale(1.18);
+    }
+    .dock-item.active {
+      transform: scale(1.1);
+    }
+
+    .dock-item .icon-wrap {
+      transition: all 0.25s ease;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .dock-item:hover .icon-wrap {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: 0 0 20px rgba(233,119,14,0.15);
+    }
+    .dock-item.active .icon-wrap {
+      background: rgba(233,119,14,0.12);
+      border-color: rgba(233,119,14,0.3);
+      box-shadow: 0 0 24px rgba(233,119,14,0.25), 0 0 48px rgba(233,119,14,0.08);
+    }
+
+    .active-indicator {
+      position: absolute;
+      left: -2px;
+      top: 50%;
+      transform: translateY(-50%) scaleY(0);
+      width: 4px;
+      height: 24px;
+      border-radius: 0 4px 4px 0;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dock-item.active .active-indicator {
+      transform: translateY(-50%) scaleY(1);
+    }
+
+    .tooltip-label {
+      position: absolute;
+      left: calc(100% + 14px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      z-index: 100;
+    }
+    .dock-item:hover .tooltip-label {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      z-index: 10;
+    }
+
+    .content-area {
+      background: linear-gradient(135deg, #0f0818 0%, #1a0e28 50%, #0d0a14 100%);
+    }
+
+    .card-glass {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+    }
+
+    .page-enter {
+      animation: pageIn 0.35s ease forwards;
+    }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-glow {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar-dock { width: 56px !important; }
+      .sidebar-dock .app-title-text { display: none; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="flex h-full w-full overflow-hidden"><!-- Sidebar -->
+   <nav class="sidebar-dock sidebar-bg flex flex-col items-center py-5 px-2 relative" style="width: 72px; min-width: 56px;" role="navigation" aria-label="Main navigation"><!-- Logo -->
+    <div class="mb-6 flex flex-col items-center gap-1">
+     <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #e9770e, #dd4814);"><i data-lucide="graduation-cap" style="width:22px;height:22px;color:#fff;"></i>
+     </div><span class="app-title-text text-[9px] font-medium tracking-wider uppercase" style="color: rgba(255,255,255,0.35);" id="sidebarTitle">EDU</span>
+    </div><!-- Nav Items -->
+    <div class="flex flex-col gap-1.5 flex-1" id="navItems"></div><!-- Bottom: Theme Toggle + Settings -->
+    <div class="flex flex-col gap-1.5 mt-4 items-center"><button id="themeToggle" class="dock-item" title="Toggle theme">
+      <div class="icon-wrap w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer"><i data-lucide="sun" style="width:18px;height:18px;color:rgba(255,255,255,0.5);"></i>
+      </div></button>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="flex-1 content-area overflow-auto p-6 md:p-8" role="main">
+    <div id="contentArea" class="max-w-4xl mx-auto"></div>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      app_title: 'EduDock',
+      welcome_text: 'Welcome back, Student',
+      accent_color: '#e9770e',
+      bg_color: '#0f0818',
+      text_color: '#e8e0f0',
+      surface_color: '#1e1230',
+      secondary_action_color: '#6b5b7b'
+    };
+
+    const navData = [
+      { id: 'dashboard', icon: 'layout-dashboard', label: 'Dashboard' },
+      { id: 'assignments', icon: 'file-edit', label: 'Assignments', badge: 3 },
+      { id: 'progress', icon: 'bar-chart-3', label: 'Progress' },
+      { id: 'lectures', icon: 'play-circle', label: 'Lectures', badge: 1 },
+      { id: 'resources', icon: 'book-open', label: 'Resources' },
+      { id: 'practice', icon: 'brain', label: 'Practice' },
+      { id: 'discussion', icon: 'message-circle', label: 'Discussion', badge: 5 },
+      { id: 'settings', icon: 'settings', label: 'Settings' }
+    ];
+
+    let activeSection = 'dashboard';
+    let darkMode = true;
+
+    function buildNav() {
+      const container = document.getElementById('navItems');
+      container.innerHTML = '';
+      const accent = window.elementSdk?.config?.accent_color || defaultConfig.accent_color;
+
+      navData.forEach(item => {
+        const isActive = activeSection === item.id;
+        const btn = document.createElement('button');
+        btn.className = `dock-item ${isActive ? 'active' : ''}`;
+        btn.setAttribute('aria-label', item.label);
+        btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+        btn.innerHTML = `
+          <div class="active-indicator" style="background:${accent};"></div>
+          <div class="icon-wrap w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer relative">
+            <i data-lucide="${item.icon}" style="width:18px;height:18px;color:${isActive ? accent : 'rgba(255,255,255,0.5)'};"></i>
+            ${item.badge ? `<span class="badge" style="background:${accent};color:#fff;">${item.badge}</span>` : ''}
+          </div>
+          <div class="tooltip-label px-3 py-1.5 rounded-lg text-xs font-medium" style="background:#1e1230;color:#e8e0f0;border:1px solid rgba(255,255,255,0.1);">
+            ${item.label}
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          activeSection = item.id;
+          buildNav();
+          renderContent();
+        });
+        container.appendChild(btn);
+      });
+      lucide.createIcons();
+    }
+
+    function renderContent() {
+      const area = document.getElementById('contentArea');
+      const cfg = window.elementSdk?.config || defaultConfig;
+      const accent = cfg.accent_color || defaultConfig.accent_color;
+      const welcome = cfg.welcome_text || defaultConfig.welcome_text;
+      const textCol = cfg.text_color || defaultConfig.text_color;
+      const surfaceCol = cfg.surface_color || defaultConfig.surface_color;
+
+      const pages = {
+        dashboard: `
+          <h1 class="text-2xl font-semibold mb-1" style="color:${textCol}">${welcome} 👋</h1>
+          <p class="text-sm mb-8" style="color:${cfg.secondary_action_color || defaultConfig.secondary_action_color}">Here's your learning overview</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            ${[
+              { label: 'Courses', val: '6', icon: 'book-open' },
+              { label: 'Completed', val: '73%', icon: 'check-circle' },
+              { label: 'Streak', val: '12d', icon: 'flame' },
+              { label: 'Rank', val: '#4', icon: 'trophy' }
+            ].map(s => `
+              <div class="card-glass stat-glow rounded-2xl p-4 text-center" style="border-color:rgba(255,255,255,0.07);">
+                <div class="w-9 h-9 rounded-xl mx-auto mb-2 flex items-center justify-center" style="background:${accent}22;">
+                  <i data-lucide="${s.icon}" style="width:16px;height:16px;color:${accent};"></i>
+                </div>
+                <div class="text-xl font-bold" style="color:${textCol}">${s.val}</div>
+                <div class="text-[11px] mt-0.5" style="color:${cfg.secondary_action_color || defaultConfig.secondary_action_color}">${s.label}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="card-glass rounded-2xl p-5">
+            <h2 class="text-sm font-semibold mb-4" style="color:${textCol}">Continue Learning</h2>
+            ${['Data Structures — Chapter 5', 'Linear Algebra — Lecture 12', 'UX Design — Project 3'].map((c, i) => `
+              <div class="flex items-center gap-3 py-3 ${i < 2 ? 'border-b' : ''}" style="border-color:rgba(255,255,255,0.06);">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:${accent}18;">
+                  <i data-lucide="play" style="width:14px;height:14px;color:${accent};"></i>
+                </div>
+                <span class="flex-1 text-sm" style="color:${textCol}">${c}</span>
+                <div class="w-24 h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.08);">
+                  <div class="h-full rounded-full" style="width:${[65,40,20][i]}%;background:${accent};"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `,
+        assignments: `<h1 class="text-2xl font-semibold mb-6" style="color:${textCol}">Assignments</h1>
+          <div class="space-y-3">
+            ${['Algorithm Analysis — Due Tomorrow', 'Database ER Diagram — Due in 3 days', 'Research Paper Draft — Due next week'].map((a,i) => `
+              <div class="card-glass rounded-2xl p-4 flex items-center gap-4">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:${i===0?'#ef444422':accent+'18'};">
+                  <i data-lucide="${i===0?'alert-circle':'file-text'}" style="width:18px;height:18px;color:${i===0?'#ef4444':accent};"></i>
+                </div>
+                <div class="flex-1"><div class="text-sm font-medium" style="color:${textCol}">${a}</div></div>
+                <span class="text-xs px-2 py-1 rounded-full" style="background:${i===0?'#ef444422':accent+'18'};color:${i===0?'#ef4444':accent}">${i===0?'Urgent':'Pending'}</span>
+              </div>
+            `).join('')}
+          </div>`,
+      };
+
+      const defaultPage = `<h1 class="text-2xl font-semibold mb-4" style="color:${textCol}">${navData.find(n=>n.id===activeSection)?.label || ''}</h1>
+        <div class="card-glass rounded-2xl p-8 text-center">
+          <div class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center" style="background:${accent}18;">
+            <i data-lucide="${navData.find(n=>n.id===activeSection)?.icon || 'layout-dashboard'}" style="width:28px;height:28px;color:${accent};"></i>
+          </div>
+          <p class="text-sm" style="color:${cfg.secondary_action_color || defaultConfig.secondary_action_color}">This section is ready for your content</p>
+        </div>`;
+
+      area.innerHTML = `<div class="page-enter">${pages[activeSection] || defaultPage}</div>`;
+      lucide.createIcons();
+    }
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      darkMode = !darkMode;
+      // Simple visual feedback
+      const main = document.querySelector('.content-area');
+      if (!darkMode) {
+        main.style.background = 'linear-gradient(135deg, #f0eaf5 0%, #e8e0f0 50%, #f5f0fa 100%)';
+      } else {
+        main.style.background = '';
+      }
+    });
+
+    // Element SDK
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.app_title || defaultConfig.app_title;
+        const el = document.getElementById('sidebarTitle');
+        if (el) el.textContent = title.substring(0, 5).toUpperCase();
+        buildNav();
+        renderContent();
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.bg_color || defaultConfig.bg_color, set: v => { config.bg_color = v; window.elementSdk.setConfig({ bg_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: v => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || 'Outfit',
+          set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || 16,
+          set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['app_title', config.app_title || defaultConfig.app_title],
+        ['welcome_text', config.welcome_text || defaultConfig.welcome_text]
+      ])
+    });
+
+    buildNav();
+    renderContent();
+  </script>
+ <script src="./src/js/neon-cortex.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ecbe1d0d3f086a5',t:'MTc3NjI2NTg3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

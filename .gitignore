@@ -1,0 +1,12 @@
+# Project restructure — build artifacts
+logs/
+temp/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

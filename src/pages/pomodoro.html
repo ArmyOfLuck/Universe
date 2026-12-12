@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Study Timer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+  html, body { height: 100%; margin: 0; }
+  * { font-family: 'Nunito', sans-serif; }
+  .progress-ring-bg { stroke: #e0eafc; }
+  .progress-ring-fg { transition: stroke-dashoffset 0.5s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn 0.3s ease forwards; }
+  .task-item { animation: fadeIn 0.25s ease forwards; }
+  @keyframes pulse-soft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+  .timer-pulse { animation: pulse-soft 2s ease-in-out infinite; }
+</style>
+ </head>
+ <body class="h-full overflow-auto">  <div id="app" class="w-full min-h-full flex flex-col items-center px-4 py-8"><!-- Title -->
+   <h1 id="app-title" class="text-2xl font-800 mb-1" style="color: #c41e3a;">🍅 Pomodoro Timer</h1>
+   <p id="quote-text" class="text-sm mb-6 text-center max-w-md" style="color: #8b3a3a; font-style: italic;">"Stay focused. You got this."</p><!-- Mode Tabs -->
+   <div class="flex gap-2 mb-6 flex-wrap justify-center"><button onclick="setMode('pomodoro')" id="tab-pomodoro" class="px-4 py-2 rounded-full text-sm font-700 transition-all" style="background:#c41e3a;color:#fff;">Pomodoro</button> <button onclick="setMode('short')" id="tab-short" class="px-4 py-2 rounded-full text-sm font-600 transition-all" style="background:#fff;color:#8b3a3a;border:2px solid #f0cccc;">Short Break</button> <button onclick="setMode('long')" id="tab-long" class="px-4 py-2 rounded-full text-sm font-600 transition-all" style="background:#fff;color:#8b3a3a;border:2px solid #f0cccc;">Long Break</button>
+   </div><!-- Timer Circle -->
+   <div class="relative mb-6" id="timer-container">
+    <svg width="220" height="220" viewbox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="none" stroke-width="8" class="progress-ring-bg" /> <circle id="progress-ring" cx="110" cy="110" r="100" fill="none" stroke-width="8" stroke-linecap="round" class="progress-ring-fg" style="stroke:#c41e3a;" stroke-dasharray="628.318" stroke-dashoffset="0" />
+    </svg>
+    <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="timer-display" class="text-5xl font-800 tabular-nums" style="color:#8b3a3a;">25:00</span> <span id="mode-label" class="text-xs font-600 mt-1" style="color:#8b3a3a;">FOCUS TIME</span>
+    </div>
+   </div><!-- Controls -->
+   <div class="flex gap-3 mb-8"><button onclick="startTimer()" id="btn-start" class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-700 text-sm shadow-md transition-all hover:shadow-lg" style="background:#c41e3a;color:#fff;"> <i data-lucide="play" style="width:16px;height:16px;"></i> Start </button> <button onclick="pauseTimer()" id="btn-pause" class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-700 text-sm shadow-md transition-all hover:shadow-lg" style="background:#f5e6e6;color:#8b3a3a;border:2px solid #f0cccc;"> <i data-lucide="pause" style="width:16px;height:16px;"></i> Pause </button> <button onclick="resetTimer()" class="flex items-center gap-1.5 px-5 py-2.5 rounded-xl font-700 text-sm shadow-md transition-all hover:shadow-lg" style="background:#f5e6e6;color:#8b3a3a;border:2px solid #f0cccc;"> <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i> Reset </button>
+   </div><!-- Task Input -->
+   <div class="w-full max-w-md mb-4">
+    <form onsubmit="addTask(event)" class="flex gap-2"><input type="text" id="task-input" placeholder="What are you studying?" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-600 outline-none shadow-sm" style="background:#fff;color:#8b3a3a;border:2px solid #f0cccc;"> <button type="submit" class="px-4 py-2.5 rounded-xl font-700 text-sm shadow-sm" style="background:#8b3a3a;color:#fff;"> <i data-lucide="plus" style="width:16px;height:16px;"></i> </button>
+    </form>
+   </div><!-- Task List -->
+   <div id="task-list" class="w-full max-w-md flex flex-col gap-2 mb-4"></div><!-- Limit Warning -->
+   <div id="limit-warning" class="hidden w-full max-w-md text-center text-xs font-600 py-2 px-3 rounded-lg" style="background:#fff3cd;color:#856404;">
+    Maximum 999 tasks reached. Delete some to add more.
+   </div><!-- Loading Toast -->
+   <div id="loading-toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl text-xs font-600 shadow-lg" style="background:#3a7ca5;color:#fff;">
+    Saving...
+   </div><!-- Error Toast -->
+   <div id="error-toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-xl text-xs font-600 shadow-lg" style="background:#e57373;color:#fff;">
+    Something went wrong
+   </div>
+  </div>
+<script src="../js/pages/pomodoro.js"></script>
+<script src="../js/navbar.js"></script>
+<script src="../js/neon-cortex.js"></script>
+</body>
+</html>

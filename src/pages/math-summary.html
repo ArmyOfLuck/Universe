@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Summary - Đỗ Văn Đức</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../scripts/node/tailwind-config.js"></script>
+  <style>
+    body { font-family:'Inter',system-ui,sans-serif; }
+    .ch { background:var(--surface);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;margin-bottom:1.25rem;transition:box-shadow .2s,border-color .2s; }
+    .ch:hover { box-shadow:0 4px 24px rgba(0,0,0,0.3);border-color:var(--border-soft); }
+    .ch-head { display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem; }
+    .ch-icon { width:40px;height:40px;border-radius:.75rem;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0; }
+    .ch-title { font-family:'Playfair Display',Georgia,serif;font-size:1.1rem;font-weight:700;color:var(--text-primary); }
+    .lc { display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;border-radius:.65rem;border:1px solid var(--border-soft);background:var(--bg-subtle);text-decoration:none;transition:all .18s ease; }
+    .lc:hover { background:var(--surface);border-color:#A51C30;box-shadow:0 4px 16px rgba(165,28,48,0.2);transform:translateY(-1px); }
+    .lc-icon { width:32px;height:32px;border-radius:.45rem;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+    .lc-icon i,.lc-icon svg { width:14px;height:14px; }
+    .lc-icon.yt  { background:rgba(165,28,48,0.15);color:#f87a8a; }
+    .lc-icon.pl  { background:rgba(180,83,9,0.15);color:#fbbf24; }
+    .lc-icon.gd  { background:rgba(59,130,246,0.15);color:#60a5fa; }
+    .lc-icon.doc { background:rgba(139,92,246,0.15);color:#a78bfa; }
+    .lc-icon.fb  { background:rgba(59,130,246,0.15);color:#60a5fa; }
+    .lc-title { font-size:.78rem;font-weight:600;color:var(--text-primary);line-height:1.35; }
+    .lc-badge { font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:1px;color:var(--text-muted); }
+    .grid3 { display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem; }
+    #loading { display:flex;align-items:center;justify-content:center;padding:4rem;color:var(--text-muted);gap:.75rem; }
+  </style>
+</head>
+<body class="min-h-full">
+<main class="max-w-6xl mx-auto px-4 py-6 md:py-8">
+
+  <div class="mb-8">
+    <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full mb-4" style="background:rgba(165,28,48,0.15);color:#f87a8a;">
+      <i data-lucide="sigma" style="width:13px;height:13px;"></i> Lecture Collection
+    </div>
+    <h1 class="font-display text-3xl md:text-4xl font-bold mb-2" style="color:var(--text-primary);">Mathematics Lecture Library</h1>
+    <p style="color:var(--text-secondary);font-size:.95rem;">YouTube Playlists &amp; Videos · Thầy Đỗ Văn Đức</p>
+  </div>
+
+  <div id="loading">
+    <i data-lucide="loader" style="width:20px;height:20px;animation:spin 1s linear infinite;"></i>
+    <span>Loading...</span>
+  </div>
+  <div id="content"></div>
+
+</main>
+
+<style>
+@keyframes spin { to { transform:rotate(360deg); } }
+</style>
+
+<script>
+// ── Icon helpers ──────────────────────────────────────────────────────────
+function linkIcon(url) {
+  if (!url) return { cls:'yt', icon:'link' };
+  if (url.includes('youtube.com/playlist') || url.includes('list=')) return { cls:'pl', icon:'list-video' };
+  if (url.includes('youtu.be') || url.includes('youtube.com/watch')) return { cls:'yt', icon:'play-circle' };
+  if (url.includes('drive.google.com')) return { cls:'gd', icon:'hard-drive' };
+  if (url.includes('docs.google.com')) return { cls:'doc', icon:'file-text' };
+  if (url.includes('facebook.com')) return { cls:'fb', icon:'video' };
+  return { cls:'yt', icon:'link' };
+}
+
+function card(label, url) {
+  if (!url) {
+    return `<div class="lc" style="opacity:.45;cursor:default;">
+      <div class="lc-icon" style="background:rgba(255,255,255,0.05);color:var(--text-muted)"><i data-lucide="clock"></i></div>
+      <div><div class="lc-title">${label}</div><div class="lc-badge">Unavailable</div></div>
+    </div>`;
+  }
+  const { cls, icon } = linkIcon(url);
+  const badge = cls === 'pl' ? 'Playlist' : cls === 'gd' ? 'Drive' : cls === 'doc' ? 'Doc' : cls === 'fb' ? 'Facebook' : 'Video';
+  return `<a href="${url}" target="_blank" rel="noopener" class="lc">
+    <div class="lc-icon ${cls}"><i data-lucide="${icon}"></i></div>
+    <div><div class="lc-title">${label}</div><div class="lc-badge">${badge}</div></div>
+  </a>`;
+}
+
+// ── Section color palette ─────────────────────────────────────────────────
+const COLORS = ['#A51C30','#1d4ed8','#0891b2','#059669','#7c3aed','#d97706','#be185d','#0284c7','#4f46e5','#b45309','#0f766e','#9333ea','#c2410c','#1e40af','#065f46'];
+let colorIdx = 0;
+function nextColor() { return COLORS[colorIdx++ % COLORS.length]; }
+
+// ── MD parser ─────────────────────────────────────────────────────────────
+function parseMD(md) {
+  const lines = md.split('\n');
+  const sections = [];
+  let current = null;
+
+  for (const raw of lines) {
+    const line = raw.trim();
+
+    // ## heading → new section
+    if (/^#{1,3}\s/.test(line)) {
+      const title = line.replace(/^#+\s*/, '').replace(/\*\*/g, '');
+      if (current) sections.push(current);
+      current = { title, items: [] };
+      continue;
+    }
+
+    if (!current) continue;
+
+    // bullet list item: - Label: [Type](url) or - Label: url
+    const bulletMatch = line.match(/^[-*]\s+(.+)/);
+    if (bulletMatch) {
+      const text = bulletMatch[1];
+
+      // Extract all [label](url) pairs
+      const mdLinks = [...text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+
+      if (mdLinks.length > 0) {
+        // Get the item label (text before the first link)
+        let label = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '').replace(/[:\-*]/g, '').replace(/\(non-YouTube\)/gi, '').trim();
+        if (!label) label = mdLinks[0][1];
+
+        // Use first link as primary
+        const url = mdLinks[0][2];
+        current.items.push({ label, url });
+      } else if (line.includes('*(unavailable)*') || line.includes('*(chưa có)*')) {
+        const label = text.replace(/\*\(unavailable\)\*/gi, '').replace(/\*\(chưa có\)\*/gi, '').replace(/[:\-]/g, '').trim();
+        current.items.push({ label, url: null });
+      }
+      continue;
+    }
+
+    // bare URL line (from the extracted links section)
+    const bareUrl = line.match(/^(https?:\/\/\S+)$/);
+    if (bareUrl) {
+      current.items.push({ label: bareUrl[1].replace(/https?:\/\/(www\.)?/, '').substring(0, 60), url: bareUrl[1] });
+    }
+  }
+  if (current) sections.push(current);
+  return sections.filter(s => s.items.length > 0);
+}
+
+// ── Render ────────────────────────────────────────────────────────────────
+function render(sections) {
+  colorIdx = 0;
+  const html = sections.map(sec => {
+    const color = nextColor();
+    const cards = sec.items.map(i => card(i.label, i.url)).join('');
+    return `<div class="ch">
+      <div class="ch-head">
+        <div class="ch-icon" style="background:${color}"><i data-lucide="book-open" style="width:18px;height:18px"></i></div>
+        <span class="ch-title">${sec.title}</span>
+      </div>
+      <div class="grid3">${cards}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('content').innerHTML = html;
+  lucide.createIcons();
+}
+
+// ── Fetch MD ──────────────────────────────────────────────────────────────
+fetch('../../documents/txt/Tong Hop Toan.md')
+  .then(r => r.text())
+  .then(md => render(parseMD(md)))
+  .catch(() => {
+    document.getElementById('loading').innerHTML = '<span style="color:var(--text-muted)">Unable to load data.</span>';
+  });
+</script>
+
+<script src="../js/navbar.js"></script>
+<script src="../js/neon-cortex.js"></script>
+</body>
+</html>

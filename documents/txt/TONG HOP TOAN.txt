@@ -1,0 +1,402 @@
+Here are all the YouTube links from the second table you provided, extracted in order of appearance:
+
+**CHƯƠNG 1: HÀM SỐ**
+- Buổi 0. Kiến thức nền tảng + BTVN: https://www.youtube.com/playlist?list=PLlZ4s69eS7Md7kZHaUaF-kD9YV7p99QK8
+- Buổi 1. Đơn điệu hàm số nền tảng + BTVN: https://www.youtube.com/playlist?list=PLlZ4s69eS7MfQXOkD3tMqW33U5tsYXfd_
+- Buổi 2. Đơn điệu hàm số vận dụng + BTVN: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mdvwvsq68btS_rLi8G9zip9
+- Buổi 3. Cực trị hàm số nền tảng + BTVN: https://www.youtube.com/playlist?list=PLlZ4s69eS7Me0Ua56Jji0QRsMoejQRyfJ
+- Buổi 4. Cực trị hàm số Vận dụng: https://youtu.be/2YPzGU5MW80
+- Buổi 5. GTLN - GTNN hàm số nền tảng: https://youtu.be/mrS6Hb-Yoqw
+- Buổi 6. GTLN - GTNN hàm số vận dụng: https://youtu.be/N6w5NoSo01c
+- Buổi 7. Đường tiệm cận nền tảng: https://youtu.be/k3zypepY6uE
+- Buổi 8. Đường tiệm cận Vận dụng: https://youtu.be/efqkPjbggck
+- Buổi 9. Đồ thị hàm bậc 3 nền tảng: https://youtu.be/V28_rbaCeRE
+- Buổi 10. Đồ thị hàm bậc 3 vận dụng: https://youtu.be/R5OpXxhm9uA
+- Buổi 11. Đồ thị hàm phân thức nền tảng: https://youtu.be/6znvWeUlINk
+- Buổi 12. Đồ thị hàm phân thức vận dụng: https://youtu.be/qo_IpVTqnZw
+
+**Chương 2: VECTO TRONG KHÔNG GIAN**
+- Bài 1: Vecto trong không gian cơ bản: https://youtu.be/UB9Q9E3N3N4
+- BÀI 2: VECTO TRONG KHÔNG GIAN NÂNG CAO: https://youtu.be/LaJXzdethiU
+- BÀI 3: BIỂU THỨC TỌA ĐỘ CỦA VECTO CƠ BẢN: https://youtu.be/V745zl080v4
+- BÀI 4: BIỂU THỨC TỌA ĐỘ CỦA VECTO NÂNG CAO: https://youtu.be/N-RFLJ7_7oo
+- BÀI 5: SKILL TÌM TỌA ĐỘ ĐIỂM: (link is a Google Drive file, not YouTube) `https://drive.google.com/open?id=1zwk5IW_uIOom8UzYhQ9PZRlFM_Z1XrtH`
+- BÀI 6: SKILL GẮN HỆ TRỤC TỌA ĐỘ: https://youtu.be/NCgSs0lfmFw
+- BÀI 7: SKILL TỔNG HỢP LỰC: https://youtu.be/G_AcJjvMMVg
+- BÀI 8: SKILL VECTO VẬN TỐC: https://youtu.be/JgL7Hgi0Jt0
+- Bài 9: TÂM TỈ CỰ NỀN TẢNG: https://youtu.be/PYcjlxeXmVs
+- BÀI 10: TÂM TỈ CƯ VẬN DỤNG: https://youtu.be/fNpEJZfM9Gg
+- BÀI 11: SKILL BÌNH PHƯƠNG VECTO: https://youtu.be/MLMqFFW935A
+
+**THAM SỐ HÀM HỢP**
+- BÀI 1: ĐƠN ĐIỆU CHỨA THAM SỐ: (link is a Google Doc, not YouTube) `https://docs.google.com/document/d/1omtgX6oyF1KyjPCNAOMMZEYRYJ_bemxOGPSvBPjSDGA/edit`
+- BÀI 2: CỰC TRỊ CHỨA THAM SỐ: https://youtu.be/kxJyS4rF8jM
+- BÀI 3: MIN MAX CHỨA THAM SỐ: https://youtu.be/vqPCACfinVw
+- BÀI 4: TIỆM CẬN CHỨA THAM SỐ: https://youtu.be/W9ac-AJgNes
+- BÀI 5: TƯƠNG GIAO ĐỒ THỊ HÀM SỐ: https://youtu.be/KcRrIeU-7Ow
+- BÀI 6: ĐƠN ĐIỆU VÀ CỰC TRỊ HÀM HỢP: https://youtu.be/r2fZg9H3-hE
+- BÀI 7: MIN MAX HÀM HỢP: https://youtu.be/fjWw3bfeTaY
+- BÀI 8: TIỆM CẬN HÀM HỢP: https://youtu.be/nqdtkXZXgJQ
+- BÀI 9: SKILL TƯƠNG GIAO: https://youtu.be/iql_uZpI9LU
+- BÀI 10: SKILL ĐỒ THỊ KÉP: https://youtu.be/uHyJ5Kjzl7k
+- BÀI 11: GHÉP BTT VÀ ĐÁNH GIÁ ĐỒNG THỜI: https://youtu.be/0AaWHP7RGBA
+- BÀI 12: SKILL MÁNG LỢN: https://youtu.be/TKA4R6Ro0rc
+- BÀI 13: SKILL HÀM ĐẶC TRƯNG: https://youtu.be/1JQGZl_jx0U
+
+**THỰC TẾ HÀM SỐ**
+- BÀI 1: SỰ THAY ĐỔI CỦA MỘT ĐẠI LƯỢNG: https://youtu.be/1u9Z0j7qMe0
+- BÀI 2: DOANH THU VÀ LỢI NHUẬN: https://youtu.be/HimSAIl92co
+- BÀI 3: GẤP GIẤY: https://youtu.be/UWkFuWxi3to
+- BÀI 4: TỐI ƯU HÓA QUÃNG ĐƯỜNG, THỜI GIAN: https://youtu.be/wktLR-gnMAw
+- BÀI 5: SKILL THAM SỐ HÓA: https://youtu.be/RVuujl5ZCXA
+- BÀI 6: VẬN TỐC TỨC THỜI: https://youtu.be/dBhF1aFntOI
+- BÀI 7: SKILL NƯỚC DÂNG: https://youtu.be/DaEYPryksGA
+- BÀI 8: SKILL TRUY HÀM QUỸ TÍCH: https://youtu.be/3ryR--fkNk0
+- BÀI 9: SKILL TIẾP TUYẾN: https://youtu.be/tgm204sBP4A
+- BÀI 10: TRẢI PHẲNG HÌNH: https://youtu.be/7a-mWFIHrTg
+
+**CHƯƠNG 3: THỐNG KÊ**
+- BÀI 1: KHOẢNG BIẾN THIÊN VÀ KHOẢNG TỨ PHÂN VỊ: https://youtu.be/Q4d2YQ84PBQ
+- BÀI 2: PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN: https://youtu.be/dh7f6BtaWYE
+
+**CHƯƠNG 4: NGUYÊN HÀM - TÍCH PHÂN**
+- BÀI 1: NGUYÊN HÀM NỀN TẢNG: https://youtu.be/vcqDH6z91ak
+- BÀI 2: NGUYÊN HÀM VẬN DỤNG: https://youtu.be/nWXmD6PVkrU
+- BÀI 3: NGUYÊN HÀM THỰC TẾ: https://youtu.be/aTyFLCUxaT8
+- BÀI 4: TÍCH PHÂN NỀN TẢNG: https://youtu.be/Pd4DcVNWHBU
+- BÀI 5: TÍCH PHÂN VẬN DỤNG: https://youtu.be/FV0JrBF47OU
+- BÀI 6: ỨNG DỤNG TÍCH PHÂN TÍNH DIỆN TÍCH NỀN TẢNG: https://youtu.be/gjDWcu1T1w4
+- BÀI 7: ỨNG DỤNG TÍCH PHÂN TÍNH THỂ TÍCH VẬT THỂ NỀN TẢNG: https://youtu.be/rKMkCL07ySI
+- BÀI 8: SKILL GẮN HỆ TRỤC TỌA ĐỘ TÍNH DIỆN TÍCH: https://youtu.be/5KHqYtsAqAI
+- BÀI 9: SKILL GẮN HỆ TRỤC TỌA ĐỘ TÍNH THỂ TÍCH: https://youtu.be/wsTlTyHz05w
+- BÀI 10: Skill tính thể tích qua thiết diện: https://youtu.be/qtE2XP1E1Ds
+- BÀI 11: ỨNG DỤNG TÍCH PHÂN TRONG CÁC BÀI TOÁN CHUYỂN ĐỘNG: https://youtu.be/ePZoMJFtlc0
+- BÀI 12: ỨNG DỤNG TÍCH PHÂN VÀO HÀM: https://youtu.be/hlJilquxPD8
+- BÀI 13: SKILL TRUY HÀM TÍNH DIỆN TÍCH: https://youtu.be/H9aoHgIgfFI
+- BÀI 14: SKILL XỬ LÝ TIẾP XÚC TÍNH DIỆN TÍCH: https://youtu.be/-PdXMJX0k8Q
+- ĐỀ ÔN TẬP SỐ 1: https://youtu.be/AedZeqJ20Ow
+- ĐỀ ÔN TẬP SỐ 2: https://youtu.be/lOVQ3pW0D6c
+- ĐỀ ÔN TẬP SỐ 3: (chua co)
+
+**CHƯƠNG 5: PHƯƠNG TRÌNH MẶT PHẲNG, ĐƯỜNG THẲNG, MẶT CẦU**
+- BÀI 1: PHƯƠNG TRÌNH MẶT PHẲNG NỀN TẢNG: https://youtu.be/mTN3oGMDxTs
+- BÀI 2: PHƯƠNG TRÌNH MẶT PHẲNG VẬN DỤNG: https://youtu.be/57Yml-LbV7U
+- BÀI 3: PHƯƠNG TRÌNH ĐƯỜNG THẲNG NỀN TẢNG: https://youtu.be/aESwzaPeYwc
+- BÀI 4: PHƯƠNG TRÌNH ĐƯỜNG THẲNG VẬN DỤNG: https://youtu.be/ETUUk93WKWk
+- BÀI 5: PHƯƠNG TRÌNH MẶT CẦU NỀN TẢNG: https://youtu.be/hZicOSmWenY
+- BÀI 6: PHƯƠNG TRÌNH MẶT CẦU VẬN DỤNG: https://youtu.be/NPY_WMMLecs
+- BÀI 7: CÁC BÀI TOÁN KẾT HỢP MẶT PHẲNG – ĐƯỜNG THẲNG - MẶT CẦU: https://youtu.be/a-orG6IX6Kg
+- BÀI 8: BÀI TOÁN TÌM ĐIỂM: https://youtu.be/LsLSfuJVlMQ
+- BÀI 9: KĨ THUẬT TỌA ĐỘ HÓA: https://youtu.be/z5Ytpe7iXUY
+- BÀI 10: TOÁN THỰC TẾ NỀN TẢNG: https://youtu.be/yGBa-Z0cRt8
+- BÀI 11: TOÁN THỰC TẾ NÂNG CAO: https://youtu.be/eWWuXvAUrjA
+- BÀI 12: TƯ DUY CỰC TRỊ NỀN TẢNG: https://youtu.be/dj2vY-nzsbU
+
+**CHƯƠNG 6: XÁC SUẤT**
+- BÀI 1: HOÁN VỊ - CHỈNH HỢP – TỔ HỢP: https://youtu.be/4V7P47iOFbg
+- BÀI 2: XÁC SUẤT CỔ ĐIỂN: https://youtu.be/pR2jEoQ8Vks
+- BÀI 3: QUY TẮC XÁC SUẤT: https://youtu.be/Z1SoLhZeUKU
+- BÀI 4: SKILL BÓ BUỘC: https://youtu.be/lNwgeg17BIU
+
+Here are all the YouTube links from the table, extracted in order of appearance:
+
+
+
+**1. KIẾN THỨC BỔ TRỢ RẤT QUAN TRỌNG !!!**
+
+- 1. DỊCH SỐ: https://youtu.be/cB4QUq_Tt5M
+
+- 2. TÌM NGHIỆM: https://youtu.be/xnzYz_Y-tII
+
+- 3. ĐỌC TABLE, CHIA KHOẢNG, STEP: https://youtu.be/AjMwQ6wGNvI
+
+- 4. SỬ DỤNG TABLE ĐỂ HỖ TRỢ TÌM NGHIỆM: https://youtu.be/LrayGqhBiKg
+
+- 5. CHỌN HÀM: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut7V2tLM7J1RG2mLIiSvh4GZ
+
+- 6. PT, BPT HÀM ĐẶC TRƯNG: https://youtu.be/0rupm5UJw-c
+
+- 7. HÀM INT: https://youtu.be/t2xamrYaG1g
+
+
+
+**2. HÀM SỐ**
+
+- 1. ĐƠN ĐIỆU HÀM SỐ: https://www.youtube.com/playlist?list=PLUacJchMYKV-_CizSAxg-51PJdVG0_W4G
+
+- 2. GTLN-GTNN CỦA HÀM SỐ: https://www.youtube.com/playlist?list=PLUacJchMYKV9i3FkR0z6vqRQho2B9_3_8
+
+- 3. CỰC TRỊ HÀM SỐ HỢP: https://www.youtube.com/playlist?list=PLUacJchMYKV-6vFH1up13Qe7qPKgkml7T
+
+- 4. ĐIỀU KIỆN ĐẠT CỰC TRỊ TẠI 1 ĐIỂM: https://youtu.be/oJpVYK3NVBo
+
+
+
+**3. MŨ-LOGARIT**
+
+- 1. PHƯƠNG TRÌNH MŨ-LOGARIT: https://youtu.be/T21RIZIEiXU
+
+- 2. BẤT PHƯƠNG TRÌNH MŨ-LOGARIT: https://youtu.be/42RPk-miNGw
+
+- 3. MIN-MAX MŨ-LOGARIT: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut6VZqSVEyDR_GoPXO2_9stW
+
+- 4. VẤN ĐỀ NÂNG CAO: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut60m5ZAhYKHC8h_zdvW3aMv
+
+- 5. KỸ THUẬT PHỤ TRỢ: https://youtu.be/mCYHp6T9JSc
+
+
+
+**4. NGUYÊN HÀM-TÍCH PHÂN**
+
+- *TÍCH PHÂN*
+
+  - 1. KỸ THUẬT CHỌN HÀM: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut5zJ7fBwoe97MBZqGgpNMOD
+
+  - 2. TÍCH PHÂN DẤU NGHIỆM - 1. DẤU THÀNH 2 ẨN: https://youtu.be/Nyud6Wm8ffE
+
+  - 2. TÍCH PHÂN DẤU NGHIỆM - 2. DẤU THÀNH NHIỀU ẨN: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut4M_T7ltO6zEAhm8NGqkbv5
+
+  - 3. TÍCH PHÂN HÀM ẨN (liên quan f'(x) và f(x)): https://www.youtube.com/playlist?list=PLvW__Cl-_Ut72eZJDXbZ0xZ67l7Nwqgmb
+
+  - 4. TÍCH PHÂN GẦN ĐÚNG - CÔNG THỨC HÌNH THANG: https://youtu.be/9uR_oINhhNQ
+
+- *NGUYÊN HÀM*
+
+  - NGUYÊN HÀM: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut5HPQTPjIBoDps6dwXyYBUN
+
+
+
+**5. SỐ PHỨC**
+
+- 1. TẬP HỢP ĐIỂM BIỂU DIỄN SỐ PHỨC: https://youtu.be/YiDV4Op23oI
+
+- *2. MIN-MAX SỐ PHỨC*
+
+  - 1. DẠNG ĐƯỜNG THẲNG: https://youtu.be/fWyLC6lGuEo
+
+  - 2. DẠNG ĐƯỜNG TRÒN - 1. KỸ THUẬT LƯỢNG GIÁC HÓA: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut7wPf5GSBDVVcP3Z3H_VonS
+
+  - 2. DẠNG ĐƯỜNG TRÒN - 2. SỬ DỤNG DẠNG LƯỢNG GIÁC: https://youtu.be/1sV3rhGqRj8
+
+  - 2. DẠNG ĐƯỜNG TRÒN - 3. DẠNG NÂNG CAO (HỌC CUỐI): https://www.youtube.com/playlist?list=PLvW__Cl-_Ut68Gdp8KXtpQ74PQvlvNZFf
+
+  - 3. KỸ THUẬT BỔ TRỢ: https://youtu.be/hrn3GMXUrzs
+
+- *3. KỸ THUẬT BỔ TRỢ*
+
+  - 3. CHỌN HỆ SỐ NHỜ YẾU TỐ BẤT BIẾN: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut5mgEeDtEH86IGM8_jtMqxR
+
+
+
+**6. OXYZ**
+
+- 06. OXYZ: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut5xTO3bEQk_eO4JtKHqq_Cx
+
+Here are all the YouTube links from the third table (Toán Thầy Đỗ Văn Đức TENSCHOOL 2K8), extracted in order of appearance:
+
+**TOÁN 11 - GÓC VÀ KHOẢNG CÁCH**
+- BUỔI 1 - KHOẢNG CÁCH TỪ 1 ĐIỂM TỚI 1 MẶT PHẲNG: https://www.youtube.com/playlist?list=PLlZ4s69eS7McoSlCfpd7AJ3e-7uFkpd18
+- BUỔI 2 - KĨ NĂNG TÌM GÓC GIỮA 2 MẶT PHẲNG QUA KHOẢNG CÁCH: https://youtu.be/vmT_kxeVQ_I
+- BUỔI 3 - KĨ NĂNG TÌM GÓC NHỊ DIỆN QUA KHOẢNG CÁCH: https://youtu.be/X28PYLk5pIc
+- BUỔI 4 - NỀN TẢNG VỀ KHOẢNG CÁCH GIỮA HAI ĐƯỜNG THẲNG CHÉO NHAU: https://youtu.be/XCsyDqPwJCI
+- Buổi 5 - Công thức tính nhanh thể tích tứ diện: https://youtu.be/do3a8VrMyeM
+- Buổi 6 - Tỉ lệ thể tích hình chóp đáy là tam giác: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut5JO9GPd4KQ4jm3WBt4jd17
+- BUỔI 7 - CÔNG THỨC DKH, SƠ ĐỒ DKH TÍNH KHOẢNG CÁCH: (link is a Google Drive file, not YouTube) `https://drive.google.com/open?id=1jNdu6u3xJuCo4f74Ej6m0oYA_ORpWCRj`
+
+**CHƯƠNG 1 - HÀM SỐ**
+- Hướng dẫn học tập cho học sinh khóa TENS 2K8 - tháng 5: https://youtu.be/EkIiWOkhv7c
+- IA1 - NỀN TẢNG VỀ TÍNH ĐƠN ĐIỆU VÀ CỰC TRỊ CỦA HÀM SỐ: https://www.youtube.com/playlist?list=PLlZ4s69eS7MfsEfe-esY-64O_HFh6Emfr
+- IA2 - NỀN TẢNG VỀ MIN MAX CỦA HÀM SỐ: https://www.youtube.com/playlist?list=PLlZ4s69eS7MdE72cw0e_yFZLHZuQnlY0k
+- IA3 - NỀN TẢNG TIỆM CẬN ĐỒ THỊ HÀM SỐ: https://www.youtube.com/playlist?list=PLlZ4s69eS7MeKUGbgrULcUIJu7SSIBre3
+- IA4 - CÁC ĐỒ THỊ HÀM SỐ KINH ĐIỂN: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut5Ds5bveBVc30dgbM9g2qGU
+- IA5 - PHƯƠNG PHÁP GHÉP TRỤC: https://youtu.be/wjqdCH9szBk
+- IA6 - Một số bài toán thực tế hàm số điển hình: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut6KZ05gMa2yajHQ04BrZLlw
+- TA7 - Tổng ôn Hàm số - Bài tập sách giáo khoa bộ sách Kết Nối Tri Thức: https://www.youtube.com/playlist?list=PLlZ4s69eS7MfxwSuMrSDVJNRTwDQv7FWf
+- TA8 - Tổng ôn Hàm Số - Bài tập SBT Toán 12 bộ Kết Nối: https://www.youtube.com/playlist?list=PLlZ4s69eS7MexizK01mNDdhE4ZB94KSeh
+- TA9 - Luyện tập 23 bài toán thực tế hàm số cơ bản: https://www.youtube.com/playlist?list=PLlZ4s69eS7MeDYu_gZ4CbCCTCnq-j83Fu
+- TA10 - MEGALIVE TỔNG ÔN 86 BÀI TOÁN HÀM SỐ: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mc4CK4fBtrVocpSegSVZaq4
+
+**CHƯƠNG 2 - TỌA ĐỘ VECTƠ**
+- TB1 - Vectơ trong không gian: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut7jbbJWj48Cu_nMGz1cOy-E
+- TB2 - Tọa độ vect: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut72bBl76xFgZsH_RAmTQ0Nn
+- TB3 - Tâm tỉ cự: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut6BiercZarehVWuvagQKt_G
+- TB4 - Tích có hướng của hai vectơ: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut64_vhC1zQFLsSL0IUXjXLM
+- TB5 - Tổng ôn tọa độ vectơ SGK Kết Nối Tri Thức: https://www.youtube.com/playlist?list=PLlZ4s69eS7MfUVkWryhSkvMgVKSdalcgx
+- TB6 - VECTO VẬN TỐC: https://youtu.be/XTjKcXYcTPw
+- TB7 - XÁC ĐỊNH TỌA ĐỘ THEO CÁC HƯỚNG VÀ BÀI TOÁN TỔNG HỢP LỰC: https://www.youtube.com/playlist?list=PLlZ4s69eS7MdLsvpLLCfE8Hyw16xX1GG1
+
+**CHƯƠNG 3 - CÁC SỐ ĐẶC TRƯNG ĐO MỨC ĐỘ PHÂN TÁN CỦA MẪU SỐ LIỆU GHÉP NHÓM**
+- TC1 - Khoảng biến thiên và khoảng tứ phân vị - thêm vide mới: https://www.youtube.com/playlist?list=PLlZ4s69eS7McyJKTOZaPUBEAet0ojdz_c
+- TC2 - Phương sai và độ lệch chuẩn - thêm vide mới: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mf386C7ak0PknD6DzoIuil3
+- TC3 - Bài tập rèn luyện các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm: https://youtu.be/WS1MIlL2gs0
+
+**CHƯƠNG 4 - NGUYÊN HÀM TÍCH PHÂN**
+- TD1 - Mở đầu về nguyên hàm: https://www.youtube.com/playlist?list=PLlZ4s69eS7Me2fTK3OV6zwG3cpymw9pto
+- TD2 - Mở đầu về tích phân: https://www.youtube.com/playlist?list=PLlZ4s69eS7MeuLDKCxbaOrrBOoezhb33S
+- TD3 - Luyện tập tính nguyên hàm tích phân: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mf14o7TSymyTjODV3pcXQIU
+- TD4 - Ứng dụng tích phân tính diện tích: (link is a Google Drive file, not YouTube) `https://drive.google.com/open?id=1SEJIYYaq1-nnFu3ORvtThTsWO7vkU0H7`
+- TD5 - Ứng dụng tích phân tính thể tích: https://www.youtube.com/playlist?list=PLlZ4s69eS7Me5NI_qbrHH7jbgmggIWOol
+- TD6 - Ứng dụng tích phân trong toán chuyển động: https://www.youtube.com/playlist?list=PLlZ4s69eS7Md5nzuCcDTbwbXZxkFza9lh
+- TD7 - Diện tích cổng parabol, thể tích chảo parabol: https://youtu.be/REvazn90ugg
+
+**CHƯƠNG 5 - OXYZ**
+- TE1 - Phương trình mặt phẳng: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mfo3XQnQTOmGPba1tSQPwhM
+- TE2 - Phương trình đường thẳng: https://www.youtube.com/playlist?list=PLlZ4s69eS7MeBsU55vVfYUVclE5Dc-J6U
+- TE3 - Viết phương trình mặt cầu, xác định tâm và bán kính: https://www.youtube.com/playlist?list=PLlZ4s69eS7Merx_UHMt5zR3lJgMqCkmau
+- TE4 - Vị trí tương đối - Chùm mặt cầu: https://www.youtube.com/playlist?list=PLlZ4s69eS7McDgp3tgoxsktUnjkL8QfMT
+- TE5 - Tọa độ hóa giải toán hình học không gian: https://www.youtube.com/playlist?list=PLlZ4s69eS7McNGiVYkNjejE2WoG0TjZpo
+
+**CHƯƠNG 6 - MỘT SỐ YẾU TỐ XÁC SUẤT**
+- TF1 - Xác suất có điều kiện (cơ bản): https://www.youtube.com/playlist?list=PLlZ4s69eS7MegsQth4LIH_hA2ng8FXjjb
+- TF2 - Công thức xác suất toàn phần, công thức Bayes (cơ bản): https://www.youtube.com/playlist?list=PLlZ4s69eS7Mc9npewc_ook264NgyfiaTb
+- TF3 - Tính xác suất bằng sơ đồ cây: https://www.youtube.com/playlist?list=PLlZ4s69eS7MeLUkWJ52hP9hGj90S9gkNP
+- TF4 - Di chuyển đồ vật từ hộp này sang hộp khác: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mf_xS7rLRkulhhX8L_-hWvm
+
+**BÀI GIẢNG BỔ TRỢ**
+- BỔ TRỢ 1 - ĐƠN ĐIỆU HÀM BẬC NHẤT TRÊN BẬC NHẤT CÓ THAM SỐ: https://youtu.be/p4AZxzpORJk
+- BỔ TRỢ 2 - TÌM THAM SỐ M ĐỂ HAM SỐ ĐƠN ĐIỆU TRÊN KHOẢNG: https://youtu.be/7Uiwue925nI
+- BỔ TRỢ 3 - TÍNH ĐƠN ĐIỆU HÀM HỢP, KHÔNG GHÉP TRỤC SƠ ĐỒ V: https://youtu.be/Q8QYwBaRdPE
+- BỔ TRỢ 4 - TÌM THAM SỐ M ĐỂ HÀM SỐ ĐẠT CỰC TRỊ TẠI MỘT ĐIỂM NÀO ĐÓ: https://youtu.be/es86gcBRiUc
+- BỔ TRỢ 5 - BIỆN LUẬN SỐ ĐIỂM CỰC TRỊ CỦA HÀM F(X) KHI BIẾT THÔNG TIN ĐẠO HÀM: https://youtu.be/r-WRwSYy85g
+- BỔ TRỢ 6 - ĐẾM SỐ ĐIỂM CỰC TRỊ CỦA HÀM HỢP KHI BIẾT THÔNG TIN VỀ DẤU ĐẠO HÀM: https://youtu.be/wXH6KBALYEw
+- BỔ TRỢ 7 - CÁC DẠNG TOÁN CÓ THAM SỐ: https://youtu.be/TpDwNwXKNKY
+- BỔ TRỢ 8 - PHƯƠNG PHÁP GHÉP TRỤC: https://youtu.be/YRc0GwriciA
+- Kĩ năng xét dấu đạo hàm: (link is a Google Drive file, not YouTube) `https://drive.google.com/open?id=1EUb_4C_00xWOtjmQ3hE3n60V3iXu6fkO`
+- BỔ TRỢ 9 - KĨ NĂNG CHỌN ĐIỂM RƠI TRONG BĐT AM-GM: (link is a Google Drive file, not YouTube) `https://drive.google.com/open?id=1pWyc3MzbPfun0aFkXYLtGTDDRxXpBuwS`
+- BỔ TRỢ 10 - MỐI QUAN HỆ GIỮA ĐẠO HÀM BẬC HAI VÀ CỰC TRỊ HÀM BẬC BA: https://youtu.be/i8kVc6blNlU
+- BỔ TRỢ 11: XÁC ĐỊNH HÌNH CHIẾU CỦA ĐIỂM XUỐNG MẶT: https://youtu.be/rQdKchR_f44
+- BỔ TRỢ 12: XÁC ĐỊNH GIAO ĐIỂM VÀ HÌNH CHIẾU CỦA ĐƯỜNG XUỐNG MẶT: https://youtu.be/T838aggz1LQ
+- [YD1] BỔ TRỢ 13 - PHƯƠNG PHÁP ĐỔI BIẾN TÍNH NGUYÊN HÀM TÍCH PHÂN: https://youtu.be/iJZZsHVpx38
+- [YF1] BỔ TRỢ 14 - CÁC QUY TẮC TÍNH XÁC SUẤT: https://youtu.be/xhm_LwQVsgg
+- [YF2] BỔ TRỢ 15 - TỔ HỢP XÁC SUẤT TRONG ĐA GIÁC ĐỀU: https://youtu.be/KJlyhJM8oyE
+- [YA11] BỔ TRỢ 16 - Bài giảng - YA11: https://youtu.be/8koTlCHrTmI
+- [YC1] BỔ TRỢ 17 - CÁC ĐẶC TRƯNG ĐO XU THẾ TRUNG TÂM CỦA MẪU SỐ LIỆU GHÉP NHÓM: https://youtu.be/oM6ijBsnQ4Y
+- [YD2] BỔ TRỢ 18 - LUYỆN TẬP ỨNG DỤNG TÍCH PHÂN TÍNH THỂ TÍCH KHỐI TRÒN XOAY: https://www.youtube.com/playlist?list=PLvW__Cl-_Ut4MLWtHQECU7aHRs2KgAI0d
+- [YC2] BỔ TRỢ 19 - CASIO THỐNG KÊ: https://youtu.be/5LgkiAiWPbc
+
+**DẠY LẠI TỪ ĐẦU**
+- TA3 - Một số dạng toán thực tế hàm số điển hình: https://www.youtube.com/playlist?list=PLlZ4s69eS7Me_zfLX1mBLZYMBaffoJEwL
+- TA4 - Nền tảng về tiệm cận của đồ thị hàm số: https://www.youtube.com/playlist?list=PLlZ4s69eS7Mc5x2Hu9DNhJyT99_CBATkn
+- TA5 - Hàm số thuần túy: https://youtu.be/95YX5ZUbVeU
+- TA6 - ÔN TẬP HÀM SỐ: https://youtu.be/y4LJZ-2Z7Ug
+
+**MÃ X - KIỂM TRA KHẢO SÁT CHẤT LƯỢNG**
+- IX1 - THI KSCL TOÁN 12 LẦN 1 - CHỦ ĐỀ: ÔN TẬP HÈ 2025: https://youtu.be/PmCDGicjyd8
+- IX2 - KIỂM TRA KHẢO SÁT CHẤT LƯỢNG KHÓA TENS 2K8 - HÈ 2025 - LẦN 2: https://youtu.be/RFiY2-hqPTU
+- IX3 - KIỂM TRA KHẢO SÁT CHẤT LƯỢNG KHÓA TENS 2K8 - HÈ 2025 - LẦN 3: https://youtu.be/Z0VzdaoS0_0
+- TX4 - Kiểm tra KSCL Toán 12 lần 4 - Hàm số và hình học: (link is a Google Drive file, not YouTube) `https://drive.google.com/open?id=1e9tJOG-X-d4Ii8irci50j9rDdaBkqCMs`
+- TX5 - ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC ĐẦU NĂM: https://youtu.be/jShgalKuFXo
+- TX6 - ĐỀ THI THỬ ĐÁNH GIÁ NĂNG LỰC HCM VACT LẦN 1 - EMPIRE: https://youtu.be/M-PKxVw9M1k
+- TX7 - ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC ĐẦU NĂM LẦN 2: https://youtu.be/7nfo2Cwx414
+- TX8 - ĐỀ KIỂM TRA KSCL ĐẦU NĂM MÔN TOÁN + VẬT LÝ 12 (LẦN 1): https://youtu.be/hj78fZFrIHE
+- TX9 - ĐỀ KIỂM TRA KSCL ĐẦU NĂM HÀM SỐ VÀ VECTO: https://youtu.be/uR61_7Pym60
+- IX10 - Kiểm tra KSCL đầu năm lần 10 Toán 12 2k8 - Thầy Đỗ Văn Đức: https://youtu.be/rdK-CRNxm0g
+- IX11 - CHUYÊN ĐỀ 12 BIỂU THỨC TỌA ĐỘ CÁC PHÉP TOÁN VECTƠ: https://youtu.be/apKeeE4t3Po
+- TX12 - Đề thi giữa HK1 Toán 12 lần 1: https://youtu.be/WiNuR5qi53I
+- IX13 - Đề ôn thi giữa học kì 1 Toán 12 - Số 02: https://youtu.be/vTXVMAk15M0
+- TX14 - ĐỀ THI THỬ GIỮA HỌC KÌ 1 TOÁN 12 - SỐ 03: https://youtu.be/68wPWAM_eUI
+- TX15 - ĐỀ THI THỬ GIỮA HỌC KÌ 1 TOÁN 12 - SỐ 04: https://youtu.be/Cx1etFxyad4
+- XA1 - NỀN TẢNG VỀ TÍNH ĐƠN ĐIỆU VÀ CỰC TRỊ CỦA HÀM SỐ: https://youtu.be/fTraBcWkIwg
+- IX17 - XA2 - KIỂM TRA NỀN TẢNG VỀ MIN MAX CỦA HÀM SỐ - THẦY ĐVĐ: https://youtu.be/KViLn3bVQqM
+
+Here are all the YouTube links from the table **"TOÁN ANH SHIPPER TOÁN 2K8 - XPS Khoá Trùm 12A3 2026"**, extracted and organized by section.
+
+**Lưu ý:** Các ô có nội dung "chua co" (chưa có) hoặc là link Google Drive (không phải YouTube) đã được ghi chú.
+
+### CHƯƠNG 1: HÀM SỐ
+- **Buổi 0. Kiến thức nền tảng + BTVN:** `https://www.youtube.com/playlist?list=PLlZ4s69eS7Md7kZHaUaF-kD9YV7p99QK8`
+- **Buổi 1. Đơn điệu hàm số nền tảng + BTVN:** `https://www.youtube.com/playlist?list=PLlZ4s69eS7MfQXOkD3tMqW33U5tsYXfd_`
+- **Buổi 2. Đơn điệu hàm số vận dụng + BTVN:** `https://www.youtube.com/playlist?list=PLlZ4s69eS7Mdvwvsq68btS_rLi8G9zip9`
+- **Buổi 3. Cực trị hàm số nền tảng + BTVN:** `https://www.youtube.com/playlist?list=PLlZ4s69eS7Me0Ua56Jji0QRsMoejQRyfJ`
+- **Buổi 4. Cực trị hàm số Vận dụng:** `https://youtu.be/2YPzGU5MW80`
+- **Buổi 5. GTLN - GTNN hàm số nền tảng:** `https://youtu.be/mrS6Hb-Yoqw`
+- **Buổi 6. GTLN - GTNN hàm số vận dụng:** `https://youtu.be/N6w5NoSo01c`
+- **Buổi 7. Đường tiệm cận nền tảng:** `https://youtu.be/k3zypepY6uE`
+- **Buổi 8. Đường tiệm cận Vận dụng:** `https://youtu.be/efqkPjbggck`
+- **Buổi 9. Đồ thị hàm bậc 3 nền tảng:** `https://youtu.be/V28_rbaCeRE`
+- **Buổi 10. Đồ thị hàm bậc 3 vận dụng:** `https://youtu.be/R5OpXxhm9uA`
+- **Buổi 11. Đồ thị hàm phân thức nền tảng:** `https://youtu.be/6znvWeUlINk`
+- **Buổi 12. Đồ thị hàm phân thức vận dụng:** `https://youtu.be/qo_IpVTqnZw`
+
+### Chương 2: VECTO TRONG KHÔNG GIAN
+- **Bài 1: Vecto trong không gian cơ bản:** `https://youtu.be/UB9Q9E3N3N4`
+- **BÀI 2: VECTO TRONG KHÔNG GIAN NÂNG CAO:** `https://youtu.be/LaJXzdethiU`
+- **BÀI 3: BIỂU THỨC TỌA ĐỘ CỦA VECTO CƠ BẢN:** `https://youtu.be/V745zl080v4`
+- **BÀI 4: BIỂU THỨC TỌA ĐỘ CỦA VECTO NÂNG CAO:** `https://youtu.be/N-RFLJ7_7oo`
+- **BÀI 5: SKILL TÌM TỌA ĐỘ ĐIỂM:** *(Link Google Drive, không phải YouTube)* `https://drive.google.com/open?id=1zwk5IW_uIOom8UzYhQ9PZRlFM_Z1XrtH`
+- **BÀI 6: SKILL GẮN HỆ TRỤC TỌA ĐỘ:** `https://youtu.be/NCgSs0lfmFw`
+- **BÀI 7: SKILL TỔNG HỢP LỰC:** `https://youtu.be/G_AcJjvMMVg`
+- **BÀI 8: SKILL VECTO VẬN TỐC:** `https://youtu.be/JgL7Hgi0Jt0`
+- **Bài 9: TÂM TỈ CỰ NỀN TẢNG:** `https://youtu.be/PYcjlxeXmVs`
+- **BÀI 10: TÂM TỈ CƯ VẬN DỤNG:** `https://youtu.be/fNpEJZfM9Gg`
+- **BÀI 11: SKILL BÌNH PHƯƠNG VECTO:** `https://youtu.be/MLMqFFW935A`
+
+### THAM SỐ HÀM HỢP
+- **BÀI 1: ĐƠN ĐIỆU CHỨA THAM SỐ:** *(Link Google Doc, không phải YouTube)* `https://docs.google.com/document/d/1omtgX6oyF1KyjPCNAOMMZEYRYJ_bemxOGPSvBPjSDGA/edit`
+- **BÀI 2: CỰC TRỊ CHỨA THAM SỐ:** `https://youtu.be/kxJyS4rF8jM`
+- **BÀI 3: MIN MAX CHỨA THAM SỐ:** `https://youtu.be/vqPCACfinVw`
+- **BÀI 4: TIỆM CẬN CHỨA THAM SỐ:** `https://youtu.be/W9ac-AJgNes`
+- **BÀI 5: TƯƠNG GIAO ĐỒ THỊ HÀM SỐ:** `https://youtu.be/KcRrIeU-7Ow`
+- **BÀI 6: ĐƠN ĐIỆU VÀ CỰC TRỊ HÀM HỢP:** `https://youtu.be/r2fZg9H3-hE`
+- **BÀI 7: MIN MAX HÀM HỢP:** `https://youtu.be/fjWw3bfeTaY`
+- **BÀI 8: TIỆM CẬN HÀM HỢP:** `https://youtu.be/nqdtkXZXgJQ`
+- **BÀI 9: SKILL TƯƠNG GIAO:** `https://youtu.be/iql_uZpI9LU`
+- **BÀI 10: SKILL ĐỒ THỊ KÉP:** `https://youtu.be/uHyJ5Kjzl7k`
+- **BÀI 11: GHÉP BTT VÀ ĐÁNH GIÁ ĐỒNG THỜI:** `https://youtu.be/0AaWHP7RGBA`
+- **BÀI 12: SKILL MÁNG LỢN:** `https://youtu.be/TKA4R6Ro0rc`
+- **BÀI 13: SKILL HÀM ĐẶC TRƯNG:** `https://youtu.be/1JQGZl_jx0U`
+
+### THỰC TẾ HÀM SỐ
+- **BÀI 1: SỰ THAY ĐỔI CỦA MỘT ĐẠI LƯỢNG:** `https://youtu.be/1u9Z0j7qMe0`
+- **BÀI 2: DOANH THU VÀ LỢI NHUẬN:** `https://youtu.be/HimSAIl92co`
+- **BÀI 3: GẤP GIẤY:** `https://youtu.be/UWkFuWxi3to`
+- **BÀI 4: TỐI ƯU HÓA QUÃNG ĐƯỜNG, THỜI GIAN:** `https://youtu.be/wktLR-gnMAw`
+- **BÀI 5: SKILL THAM SỐ HÓA:** `https://youtu.be/RVuujl5ZCXA`
+- **BÀI 6: VẬN TỐC TỨC THỜI:** `https://youtu.be/dBhF1aFntOI`
+- **BÀI 7: SKILL NƯỚC DÂNG:** `https://youtu.be/DaEYPryksGA`
+- **BÀI 8: SKILL TRUY HÀM QUỸ TÍCH:** `https://youtu.be/3ryR--fkNk0`
+- **BÀI 9: SKILL TIẾP TUYẾN:** `https://youtu.be/tgm204sBP4A`
+- **BÀI 10: TRẢI PHẲNG HÌNH:** `https://youtu.be/7a-mWFIHrTg`
+
+### CHƯƠNG 3: THỐNG KÊ
+- **BÀI 1: KHOẢNG BIẾN THIÊN VÀ KHOẢNG TỨ PHÂN VỊ:** `https://youtu.be/Q4d2YQ84PBQ`
+- **BÀI 2: PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN:** `https://youtu.be/dh7f6BtaWYE`
+
+### CHƯƠNG 4: NGUYÊN HÀM - TÍCH PHÂN
+- **BÀI 1: NGUYÊN HÀM NỀN TẢNG:** `https://youtu.be/vcqDH6z91ak`
+- **BÀI 2: NGUYÊN HÀM VẬN DỤNG:** `https://youtu.be/nWXmD6PVkrU`
+- **BÀI 3: NGUYÊN HÀM THỰC TẾ:** `https://youtu.be/aTyFLCUxaT8`
+- **BÀI 4: TÍCH PHÂN NỀN TẢNG:** `https://youtu.be/Pd4DcVNWHBU`
+- **BÀI 5: TÍCH PHÂN VẬN DỤNG:** `https://youtu.be/FV0JrBF47OU`
+- **BÀI 6: ỨNG DỤNG TÍCH PHÂN TÍNH DIỆN TÍCH NỀN TẢNG:** `https://youtu.be/gjDWcu1T1w4`
+- **BÀI 7: ỨNG DỤNG TÍCH PHÂN TÍNH THỂ TÍCH VẬT THỂ NỀN TẢNG:** `https://youtu.be/rKMkCL07ySI`
+- **BÀI 8: SKILL GẮN HỆ TRỤC TỌA ĐỘ TÍNH DIỆN TÍCH:** `https://youtu.be/5KHqYtsAqAI`
+- **BÀI 9: SKILL GẮN HỆ TRỤC TỌA ĐỘ TÍNH THỂ TÍCH:** `https://youtu.be/wsTlTyHz05w`
+- **BÀI 10: Skill tính thể tích qua thiết diện:** `https://youtu.be/qtE2XP1E1Ds`
+- **BÀI 11: ỨNG DỤNG TÍCH PHÂN TRONG CÁC BÀI TOÁN CHUYỂN ĐỘNG:** `https://youtu.be/ePZoMJFtlc0`
+- **BÀI 12: ỨNG DỤNG TÍCH PHÂN VÀO HÀM:** `https://youtu.be/hlJilquxPD8`
+- **BÀI 13: SKILL TRUY HÀM TÍNH DIỆN TÍCH:** `https://youtu.be/H9aoHgIgfFI`
+- **BÀI 14: SKILL XỬ LÝ TIẾP XÚC TÍNH DIỆN TÍCH:** `https://youtu.be/-PdXMJX0k8Q`
+- **ĐỀ ÔN TẬP SỐ 1:** `https://youtu.be/AedZeqJ20Ow`
+- **ĐỀ ÔN TẬP SỐ 2:** `https://youtu.be/lOVQ3pW0D6c`
+- **ĐỀ ÔN TẬP SỐ 3:** *(chưa có - "chua co")*
+
+### CHƯƠNG 5: PHƯƠNG TRÌNH MẶT PHẲNG, ĐƯỜNG THẲNG, MẶT CẦU
+- **BÀI 1: PHƯƠNG TRÌNH MẶT PHẲNG NỀN TẢNG:** `https://youtu.be/mTN3oGMDxTs`
+- **BÀI 2: PHƯƠNG TRÌNH MẶT PHẲNG VẬN DỤNG:** `https://youtu.be/57Yml-LbV7U`
+- **BÀI 3: PHƯƠNG TRÌNH ĐƯỜNG THẲNG NỀN TẢNG:** `https://youtu.be/aESwzaPeYwc`
+- **BÀI 4: PHƯƠNG TRÌNH ĐƯỜNG THẲNG VẬN DỤNG:** `https://youtu.be/ETUUk93WKWk`
+- **BÀI 5: PHƯƠNG TRÌNH MẶT CẦU NỀN TẢNG:** `https://youtu.be/hZicOSmWenY`
+- **BÀI 6: PHƯƠNG TRÌNH MẶT CẦU VẬN DỤNG:** `https://youtu.be/NPY_WMMLecs`
+- **BÀI 7 : CÁC BÀI TOÁN KẾT HỢP MẶT PHẲNG – ĐƯỜNG THẲNG - MẶT CẦU:** `https://youtu.be/a-orG6IX6Kg`
+- **BÀI 8: BÀI TOÁN TÌM ĐIỂM:** `https://youtu.be/LsLSfuJVlMQ`
+- **BÀI 9: KĨ THUẬT TỌA ĐỘ HÓA:** `https://youtu.be/z5Ytpe7iXUY`
+- **BÀI 10: TOÁN THỰC TẾ NỀN TẢNG:** `https://youtu.be/yGBa-Z0cRt8`
+- **BÀI 11: TOÁN THỰC TẾ NÂNG CAO:** `https://youtu.be/eWWuXvAUrjA`
+- **BÀI 12: TƯ DUY CỰC TRỊ NỀN TẢNG:** `https://youtu.be/dj2vY-nzsbU`
+
+### CHƯƠNG 6: XÁC SUẤT
+- **BÀI 1: HOÁN VỊ - CHỈNH HỢP – TỔ HỢP:** `https://youtu.be/4V7P47iOFbg`
+- **BÀI 2: XÁC SUẤT CỔ ĐIỂN:** `https://youtu.be/pR2jEoQ8Vks`
+- **BÀI 3: QUY TẮC XÁC SUẤT:** `https://youtu.be/Z1SoLhZeUKU`
+- **BÀI 4: SKILL BÓ BUỘC:** `https://youtu.be/lNwgeg17BIU`

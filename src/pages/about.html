@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - MathLib</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="../css/main.css" />
+  </head>
+  <body class="min-h-screen bg-white text-black">
+
+    <main class="max-w-3xl mx-auto px-4 py-12">
+      <h1 class="font-display text-3xl font-bold text-black mb-4">About</h1>
+      <p class="text-gray-600 leading-relaxed">
+        MathLib is a collection of study materials and learning tools, including subject documents, vocabulary practice, and Pomodoro timers.
+        You can add documents to the <code class="px-2 py-1 rounded bg-slate-subtle">documents/</code> folder and run
+        <code class="px-2 py-1 rounded bg-slate-subtle">generate-documents-manifest.ps1</code> to update the document list automatically.
+      </p>
+    </main>
+
+    <footer class="w-full bg-crimson text-white py-10 px-4 mt-10">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-md bg-white flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4 text-crimson"></i>
+          </div>
+          <span class="font-display font-bold">MathLib</span>
+        </div>
+        <span class="text-white/60 text-xs">© 2026 MathLib</span>
+      </div>
+    </footer>
+
+    <script src="../js/pages/about.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/neon-cortex.js"></script>
+    <script>
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    </script>
+  </body>
+</html>
